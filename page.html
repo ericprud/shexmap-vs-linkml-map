@@ -44,6 +44,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible,pre:focus-visible{out
 .side button{font-size:13.5px;padding:6px 10px;border-width:1.5px}
 .side .top{min-height:54px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 0}
 .side .top h3{padding:0}
+.data{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:24px}
+.data .side,.jsonld .side{align-self:stretch}
+.data pre,.jsonld pre{height:auto;max-height:420px;flex:1;margin-top:10px}
+#format{display:grid;gap:0}
+#format button{text-align:center}
+#format button+button{border-top:0}
+.jsonld{margin-top:18px}
 #separate{display:inline-flex;align-items:center;gap:10px;border-color:transparent;background:none;color:var(--ink);padding-inline:4px}
 #separate i{flex:none;width:38px;height:22px;border:2px solid var(--ink);border-radius:11px;padding:2px}
 #separate i::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
@@ -62,7 +69,7 @@ thead th{border:0;font-family:"Space Grotesk",sans-serif;font-size:19px}
 td:first-child{font-weight:600;width:17%}
 .box{border:2px solid var(--line);background:var(--bg)}
 ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
-@media(max-width:760px){.pair,.notes{grid-template-columns:minmax(0,1fr)}.side pre{height:340px}}
+@media(max-width:760px){.pair,.notes{grid-template-columns:minmax(0,1fr)}.side pre{height:340px}.data{grid-template-columns:minmax(0,1fr)}#format{grid-template-columns:1fr 1fr}#format button+button{border-top:2px solid var(--ink);border-left:0}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;border-top:1.5px solid var(--line);padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto!important}.stack td+td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--soft)}}
 </style>
 </head>
@@ -105,7 +112,16 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
   <div class="notes"><p id="nx"></p><p id="nl"></p></div>
   <div class="pair" id="sides"></div>
   <p id="sepnote" style="margin-top:18px" hidden><b>SemActs in separate documents.</b> Each schema loses its <code>%Map</code> codes, so it can be shared and updated without them. An RDF document for each schema (an <code>sa:Overlay</code>, from shex.js's <a href="https://github.com/shexjs/shex.js/tree/main/packages/semact-overlay">semact-overlay</a>) names each constraint with a ShapePath and gives its code. The schema still declares the prefixes the codes use, because that is where names in codes are looked up. If a shape or property is renamed, its paths must follow; a path that finds nothing is an error.</p>
-  <div style="margin-top:22px"><h3>What was checked in this run</h3><ul class="checks" id="checks"></ul></div>
+  <div class="data">
+    <div class="side"><div class="top"><h3>Input data</h3></div><pre tabindex="0" id="in"></pre></div>
+    <div id="format" role="group" aria-label="Show data as"><button id="as-turtle">Turtle</button><button id="as-yaml">YAML</button></div>
+    <div class="side"><div class="top"><h3>Output data</h3></div><pre tabindex="0" id="out"></pre></div>
+  </div>
+  <p id="datanote" style="margin-top:14px"></p>
+  <h3 style="margin-top:32px;font-size:24px">The JSON-LD between Turtle and YAML</h3>
+  <p>Expanding the YAML with its <code>@context</code> gives the Turtle. Framing the Turtle with the same <code>@context</code> gives the YAML. Both are derived from the LinkML schema; terms we set by hand are highlighted.</p>
+  <div class="pair jsonld" id="jsonld"></div>
+  <div style="margin-top:32px"><h3>What was checked in this run</h3><ul class="checks" id="checks"></ul></div>
 </section>
 
 <section class="band mint" id="rdf">
@@ -114,7 +130,7 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
   <p>LinkML schemas already give every slot an IRI, and LinkML can generate a JSON-LD <code>@context</code> from that. The bridge derives everything from the schema:</p>
   <ul>
     <li><b>RDF in:</b> JSON-LD framing from the root node. The frame nests an object where the schema inlines it and leaves a bare reference where it does not.</li>
-    <li><b>RDF out:</b> the same kind of context, expanded to triples.</li>
+    <li><b>RDF out:</b> the same kind of context, expanded to triples. The examples above show the context and frame for each schema.</li>
     <li><b>Two general corrections</b> to the generated context: <code>uriorcurie</code> slots become nodes, where LinkML writes <code>xsd:anyURI</code> strings, and multivalued slots stay lists when they hold one value.</li>
     <li><b>PersonInfo needed seven overrides by hand.</b> One matters to the mapping: “first known event” means first in the list, so the context must say the list is ordered. The others say whether a value is a string or a node.</li>
   </ul>
@@ -211,7 +227,26 @@ function spec (t) {
 function semacts (t) {
   return esc(t).replace(/(sa:code )(&quot;&quot;&quot;[\s\S]*?&quot;&quot;&quot;|&quot;.*?&quot;(?= \])|'.*?'(?= \]))/g, "$1<mark>$2</mark>");
 }
-let ci = 0, ji = 0, open = ["", ""], separate = false;   // open: the tab showing on each side, by name
+let ci = 0, ji = 0, open = ["", ""], separate = false, format = "turtle";   // open: the tab showing on each side, by name
+// a dumped @context, with the top-level entries named in `ours` marked
+function terms (t, ours) {
+  let on = false;
+  return t.split("\n").map(l => {
+    if (/^\S/.test(l)) on = ours.includes(l.replace(/:.*/, ""));
+    return on ? `<mark>${esc(l)}</mark>` : esc(l);
+  }).join("\n");
+}
+const DATANOTE = {
+  personinfo: "In the YAML, `C:001` appears twice with two names. In a graph it is one node with both names, so framing the Turtle would show both names in both places. No mapping uses them.",
+  empty: "The YAML output still says who the person is. A graph cannot name a thing without saying something about it, so the Turtle is empty."
+};
+function data () {
+  const c = D.cases[ci], j = c.jobs[ji];
+  for (const f of ["turtle", "yaml"]) $("as-" + f).setAttribute("aria-pressed", f === format);
+  [$("in").textContent, $("out").textContent] = j.data[format];
+  $("datanote").innerHTML = code((format === "turtle" ? "This is what ShExMap read and wrote." : "This is what linkml-map read and wrote. A `null` is an absent triple in Turtle, and lists are unordered there unless the `@context` says `@list`.")
+    + " " + (j.triples ? DATANOTE[c.id] || "" : DATANOTE.empty));
+}
 function draw () {
   const c = D.cases[ci], j = c.jobs[ji];
   $("cases").innerHTML = D.cases.map((x, i) => `<button id="case-${i}" aria-pressed="${i === ci}">${esc(x.short)}</button>`).join("");
@@ -220,6 +255,15 @@ function draw () {
   $("origin").textContent = `Ships with ${c.native === "shexmap" ? "ShExMap" : "linkml-map"} (${c.origin}); ported here to ${c.native === "shexmap" ? "linkml-map" : "ShExMap"}.`;
   $("nx").innerHTML = "<b>ShExMap.</b> " + code(NOTES[c.id][0]);
   $("nl").innerHTML = "<b>linkml-map.</b> " + code(NOTES[c.id][1]);
+  sides(); data();
+  $("jsonld").innerHTML = ["Input", "Output"].map((n, s) => ["context", "frame"].map(k => [n, s, k])).flat().map(([n, s, k]) =>
+    `<div class="side"><div class="top"><h3>${n} ${k === "context" ? "@context" : "frame"}</h3></div><pre tabindex="0">${
+      k === "context" ? terms(j.jsonld[s].context, j.jsonld[s].ours) : esc(j.jsonld[s].frame)}</pre></div>`).join("");
+  $("checks").innerHTML = j.checks.map(k => `<li class="${k.ok ? "" : "no"}"><b>${k.ok ? "Pass" : "Fail"}</b>${esc(k.name)}</li>`).join("")
+    + (j.triples ? "" : "<li><b>Note</b>neither mapping produces a height for metres, so the graphs compared are both empty</li>");
+}
+function sides () {
+  const j = D.cases[ci].jobs[ji];
   $("sides").innerHTML = ["ShExMap", "linkml-map"].map((n, s) => {
     const files = s === 0 && separate ? j.separate : j.panes[s], at = Math.max(0, files.findIndex(x => x.name === open[s])), f = files[at];
     const body = f.kind === "shex" ? shex(f.text) : f.kind === "spec" ? spec(f.text) : f.kind === "semacts" ? semacts(f.text) : esc(f.text);
@@ -227,21 +271,24 @@ function draw () {
       `<button id="f-${s}-${i}" aria-pressed="${i === at}">${esc(x.name)}</button>`).join("")}</div><pre tabindex="0">${body}</pre></div>`;
   }).join("");
   $("sepnote").hidden = !separate;
-  $("checks").innerHTML = j.checks.map(k => `<li class="${k.ok ? "" : "no"}"><b>${k.ok ? "Pass" : "Fail"}</b>${esc(k.name)}</li>`).join("")
-    + (j.triples ? "" : "<li><b>Note</b>both outputs are empty here: neither mapping produces a height for metres</li>");
 }
 $("examples").addEventListener("click", e => {
   const id = (e.target.closest("button") || {}).id, m = id && id.split("-");
   if (!m) return;
-  if (m[0] === "case") { ci = +m[1]; ji = 0; open = ["", ""]; }
-  else if (m[0] === "job") ji = +m[1];
+  if (m[0] === "case") { ci = +m[1]; ji = 0; open = ["", ""]; draw(); }
+  else if (m[0] === "job") { ji = +m[1]; draw(); }
   else if (id === "separate") {
     separate = !separate;
     if (!separate) open[0] = open[0].replace("SemActs", "schema");   // where those codes went
+    sides();
   }
-  else open[+m[1]] = e.target.closest("button").textContent;
-  draw();
+  else if (m[0] === "f") { open[+m[1]] = e.target.closest("button").textContent; sides(); }
+  else return;
   $(id).focus({preventScroll: true});
+});
+$("format").addEventListener("click", e => {
+  const id = (e.target.closest("button") || {}).id;
+  if (id) { format = id.slice(3); data(); }
 });
 draw();
 }

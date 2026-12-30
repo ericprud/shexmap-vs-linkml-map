@@ -19,7 +19,7 @@ from linkml_runtime import SchemaView
 from rdflib import Graph, Literal, URIRef
 from rdflib.compare import graph_diff, to_isomorphic
 
-from bridge import context, json_to_rdf, rdf_to_json
+from bridge import context, json_to_rdf, rdf_to_json, root_frame
 
 HERE = Path(__file__).parent
 XSD = "http://www.w3.org/2001/XMLSchema#"
@@ -68,6 +68,13 @@ def prune(v):
     if isinstance(v, dict):
         return {k: prune(x) for k, x in v.items() if x is not None}
     return [prune(x) for x in v] if isinstance(v, list) else v
+
+
+def unordered(v):
+    """for comparing JSON whose lists are sets"""
+    if isinstance(v, dict):
+        return json.dumps({k: unordered(x) for k, x in v.items()}, sort_keys=True)
+    return sorted(unordered(x) for x in v) if isinstance(v, list) else json.dumps(v, default=str)
 
 
 def node(jobs):
@@ -134,16 +141,28 @@ def main():
             report = validate(obj, str(tgt), k["target_class"])
             check("the ShExMap output conforms to the LinkML target schema",
                   "; ".join(r.message for r in report.results))
+        # the YAML and Turtle views of the data are one thing
+        src, sctx = folder / "linkml" / k["source"], context(folder / "linkml" / k["source"], job.get("source_context"))
+        check("the input YAML, expanded with the input @context, is the input Turtle",
+              diff(json_to_rdf(prune(given), sctx, job["node"]), rdf))
+        framed = rdf_to_json(rdf, src, k["class"], job["node"], job.get("source_context"))
+        check("framing the input Turtle as YAML and expanding it again loses nothing",
+              diff(json_to_rdf(framed, sctx, job["node"]), rdf))
+        if len(sgraph):
+            check("the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+                  "" if unordered(obj) == unordered(prune(answered)) else json.dumps([obj, answered], default=str))
         check("the schemas and their separate SemActs add up to the inline schemas",
               sep.get("error") or ", ".join(sep["differs"]))
         check("ShExMap gives the same graph with the SemActs in separate documents",
               sep.get("error") or diff(Graph().parse(data=sep["turtle"], format="turtle"), sgraph))
         results.append({"case": case["id"], "job": job["id"], "label": job["label"], "triples": len(sgraph),
-                        "checks": checks, "source_rdf": rdf.serialize(format="turtle"),
+                        "checks": checks, "source_rdf": pretty(rdf),
                         "source_json": json.loads(json.dumps(given, default=str)),
                         "linkml_json": json.loads(json.dumps(answered, default=str)),
                         "shexmap_turtle": pretty(sgraph), "bindings": sx.get("bindings"),
-                        "analysis": sx.get("analysis")})
+                        "analysis": sx.get("analysis"),
+                        "source_context": sctx, "source_frame": root_frame(src, k["class"], job["node"]),
+                        "target_context": tctx, "target_frame": root_frame(tgt, k["target_class"], job["root"])})
         print(f"{job['id']:<18}{len(sgraph):>4} triples")
         for c in checks:
             print("   ", "ok  " if c["ok"] else "FAIL", c["name"], *(["\n" + c["detail"]] if not c["ok"] else []))
@@ -153,13 +172,14 @@ def main():
     return 1 if failed else 0
 
 
-PREFIXES = {"fhir": "http://hl7.org/fhir-rdf/", "sct": "http://snomed.info/sct/", "med": "http://dam.example/med#",
+PREFIXES = {"xsd": XSD, "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "fhir": "http://hl7.org/fhir-rdf/", "sct": "http://snomed.info/sct/", "med": "http://dam.example/med#",
             "pi": "https://w3id.org/linkml/examples/personinfo/", "schema": "http://schema.org/",
             "flat": "https://w3id.org/linkml/examples/quantity_value/", "P": "http://example.org/P/"}
 
 
 def pretty(graph):
-    used = " ".join(str(t) for tr in graph for t in tr)
+    used = " ".join(t.n3() for tr in graph for t in tr)
     g = Graph(bind_namespaces="none")
     for p, ns in PREFIXES.items():
         if ns in used:

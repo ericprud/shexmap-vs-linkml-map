@@ -26,6 +26,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -36,7 +51,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:BPfhir123> a fhir:Observation ;\n    fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n    fhir:component [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"110\"^^xsd:float ] ],\n        [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"70\"^^xsd:float ] ] ;\n    fhir:subject [ fhir:familyName \"Walker\" ;\n            fhir:givenName \"Alice\" ] .\n\n",
+  "source_rdf": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:BPfhir123> a fhir:Observation ;\n    fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n    fhir:component [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"110\"^^xsd:float ] ],\n        [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"70\"^^xsd:float ] ] ;\n    fhir:subject [ fhir:familyName \"Walker\" ;\n            fhir:givenName \"Alice\" ] .",
   "source_json": {
    "id": "tag:BPfhir123",
    "coding": {
@@ -85,7 +100,7 @@
    },
    "someConstProp": "123-456"
   },
-  "shexmap_turtle": "@prefix med: <http://dam.example/med#> .\n\n<tag:b0> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"70\"^^<http://www.w3.org/2001/XMLSchema#float> ] ;\n    med:name \"Walker, Alice\" ;\n    med:someConstProp \"123-456\" ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"110\"^^<http://www.w3.org/2001/XMLSchema#float> ] .",
+  "shexmap_turtle": "@prefix med: <http://dam.example/med#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:b0> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"70\"^^xsd:float ] ;\n    med:name \"Walker, Alice\" ;\n    med:someConstProp \"123-456\" ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"110\"^^xsd:float ] .",
   "bindings": {
    "http://shex.io/extensions/Map/#BPDAM-given": {
     "value": "Alice"
@@ -108,7 +123,137 @@
     "value": "mmHg"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "fhir": "http://hl7.org/fhir-rdf/",
+   "linkml": "https://w3id.org/linkml/",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "sct": "http://snomed.info/sct/",
+   "@vocab": "http://hl7.org/fhir-rdf/",
+   "code": {
+    "@type": "@id",
+    "@id": "code"
+   },
+   "coding": {
+    "@type": "@id",
+    "@id": "coding"
+   },
+   "type": {
+    "@type": "@id",
+    "@id": "rdf:type"
+   },
+   "valueQuantity": {
+    "@type": "@id",
+    "@id": "valueQuantity"
+   },
+   "component": {
+    "@type": "@id",
+    "@id": "component",
+    "@container": "@set"
+   },
+   "id": "@id",
+   "subject": {
+    "@type": "@id",
+    "@id": "subject"
+   },
+   "familyName": {
+    "@id": "familyName"
+   },
+   "givenName": {
+    "@id": "givenName"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Coding": {
+    "@id": "Coding"
+   },
+   "Component": {
+    "@id": "Component"
+   },
+   "Observation": {
+    "@id": "Observation"
+   },
+   "Patient": {
+    "@id": "Patient"
+   },
+   "Quantity": {
+    "@id": "Quantity"
+   }
+  },
+  "source_frame": {
+   "@id": "tag:BPfhir123",
+   "subject": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "coding": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "component": {
+    "@embed": "@always",
+    "@id": {},
+    "coding": {
+     "@embed": "@always",
+     "@id": {}
+    },
+    "valueQuantity": {
+     "@embed": "@always",
+     "@id": {}
+    }
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "dam": "http://dam.example/med#",
+   "linkml": "https://w3id.org/linkml/",
+   "@vocab": "http://dam.example/med#",
+   "diastolic": {
+    "@type": "@id",
+    "@id": "diastolic"
+   },
+   "id": "@id",
+   "name": {
+    "@id": "name"
+   },
+   "someConstProp": {
+    "@id": "someConstProp"
+   },
+   "systolic": {
+    "@type": "@id",
+    "@id": "systolic"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "BPunits": {
+    "@id": "BPunits"
+   },
+   "Reading": {
+    "@id": "Reading"
+   }
+  },
+  "target_frame": {
+   "@id": "tag:b0",
+   "systolic": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "diastolic": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  }
  },
  {
   "case": "bp",
@@ -137,6 +282,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -147,7 +307,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix : <http://dam.example/med#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:b0> :diastolic [ :units \"mmHg\" ;\n            :value \"70\"^^xsd:float ] ;\n    :name \"Walker, Alice\" ;\n    :systolic [ :units \"mmHg\" ;\n            :value \"110\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix med: <http://dam.example/med#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:b0> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"70\"^^xsd:float ] ;\n    med:name \"Walker, Alice\" ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"110\"^^xsd:float ] .",
   "source_json": {
    "id": "tag:b0",
    "diastolic": {
@@ -195,7 +355,7 @@
     }
    ]
   },
-  "shexmap_turtle": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n\n<tag:BPfhir123> a fhir:Observation ;\n    fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n    fhir:component [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"110\"^^<http://www.w3.org/2001/XMLSchema#float> ] ],\n        [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"70\"^^<http://www.w3.org/2001/XMLSchema#float> ] ] ;\n    fhir:subject [ fhir:familyName \"Walker\" ;\n            fhir:givenName \"Alice\" ] .",
+  "shexmap_turtle": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:BPfhir123> a fhir:Observation ;\n    fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n    fhir:component [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"110\"^^xsd:float ] ],\n        [ a fhir:Observation ;\n            fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n            fhir:valueQuantity [ a fhir:Quantity ;\n                    fhir:units \"mmHg\" ;\n                    fhir:value \"70\"^^xsd:float ] ] ;\n    fhir:subject [ fhir:familyName \"Walker\" ;\n            fhir:givenName \"Alice\" ] .",
   "bindings": {
    "http://shex.io/extensions/Map/#BPDAM-family": {
     "value": "Walker"
@@ -218,7 +378,137 @@
     "value": "mmHg"
    }
   },
-  "analysis": "warning: http://abc.example/someConstant is bound (at the root) but the output never reads it"
+  "analysis": "warning: http://abc.example/someConstant is bound (at the root) but the output never reads it",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "dam": "http://dam.example/med#",
+   "linkml": "https://w3id.org/linkml/",
+   "@vocab": "http://dam.example/med#",
+   "diastolic": {
+    "@type": "@id",
+    "@id": "diastolic"
+   },
+   "id": "@id",
+   "name": {
+    "@id": "name"
+   },
+   "someConstProp": {
+    "@id": "someConstProp"
+   },
+   "systolic": {
+    "@type": "@id",
+    "@id": "systolic"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "BPunits": {
+    "@id": "BPunits"
+   },
+   "Reading": {
+    "@id": "Reading"
+   }
+  },
+  "source_frame": {
+   "@id": "tag:b0",
+   "systolic": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "diastolic": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "fhir": "http://hl7.org/fhir-rdf/",
+   "linkml": "https://w3id.org/linkml/",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "sct": "http://snomed.info/sct/",
+   "@vocab": "http://hl7.org/fhir-rdf/",
+   "code": {
+    "@type": "@id",
+    "@id": "code"
+   },
+   "coding": {
+    "@type": "@id",
+    "@id": "coding"
+   },
+   "type": {
+    "@type": "@id",
+    "@id": "rdf:type"
+   },
+   "valueQuantity": {
+    "@type": "@id",
+    "@id": "valueQuantity"
+   },
+   "component": {
+    "@type": "@id",
+    "@id": "component",
+    "@container": "@set"
+   },
+   "id": "@id",
+   "subject": {
+    "@type": "@id",
+    "@id": "subject"
+   },
+   "familyName": {
+    "@id": "familyName"
+   },
+   "givenName": {
+    "@id": "givenName"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Coding": {
+    "@id": "Coding"
+   },
+   "Component": {
+    "@id": "Component"
+   },
+   "Observation": {
+    "@id": "Observation"
+   },
+   "Patient": {
+    "@id": "Patient"
+   },
+   "Quantity": {
+    "@id": "Quantity"
+   }
+  },
+  "target_frame": {
+   "@id": "tag:BPfhir123",
+   "subject": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "coding": {
+    "@embed": "@always",
+    "@id": {}
+   },
+   "component": {
+    "@embed": "@always",
+    "@id": {},
+    "coding": {
+     "@embed": "@always",
+     "@id": {}
+    },
+    "valueQuantity": {
+     "@embed": "@always",
+     "@id": {}
+    }
+   }
+  }
  },
  {
   "case": "bp-nested",
@@ -247,6 +537,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -257,11 +562,39 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix med: <http://dam.example/med#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<http://my.data.example/medical/PatientX> med:name \"Sue\" ;\n    med:reports <http://my.data.example/medical/Report1>,\n        <http://my.data.example/medical/Report2> .\n\n<http://my.data.example/medical/Report1> med:reportNo \"one\" ;\n    med:results <http://my.data.example/medical/Res00>,\n        <http://my.data.example/medical/Res01> .\n\n<http://my.data.example/medical/Report2> med:reportNo \"two\" ;\n    med:results <http://my.data.example/medical/Res10>,\n        <http://my.data.example/medical/Res11> .\n\n<http://my.data.example/medical/Res00> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"60\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"100\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res01> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"61\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"101\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res10> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"70\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"110\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res11> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"71\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"111\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix med: <http://dam.example/med#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<http://my.data.example/medical/PatientX> med:name \"Sue\" ;\n    med:reports <http://my.data.example/medical/Report1>,\n        <http://my.data.example/medical/Report2> .\n\n<http://my.data.example/medical/Report1> med:reportNo \"one\" ;\n    med:results <http://my.data.example/medical/Res00>,\n        <http://my.data.example/medical/Res01> .\n\n<http://my.data.example/medical/Report2> med:reportNo \"two\" ;\n    med:results <http://my.data.example/medical/Res10>,\n        <http://my.data.example/medical/Res11> .\n\n<http://my.data.example/medical/Res00> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"60\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"100\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res01> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"61\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"101\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res10> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"70\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"110\"^^xsd:float ] .\n\n<http://my.data.example/medical/Res11> med:diastolic [ med:units \"mmHg\" ;\n            med:value \"71\"^^xsd:float ] ;\n    med:systolic [ med:units \"mmHg\" ;\n            med:value \"111\"^^xsd:float ] .",
   "source_json": {
    "id": "http://my.data.example/medical/PatientX",
    "name": "Sue",
    "reports": [
+    {
+     "id": "http://my.data.example/medical/Report2",
+     "reportNo": "two",
+     "results": [
+      {
+       "id": "http://my.data.example/medical/Res10",
+       "diastolic": {
+        "units": "mmHg",
+        "value": 70.0
+       },
+       "systolic": {
+        "units": "mmHg",
+        "value": 110.0
+       }
+      },
+      {
+       "id": "http://my.data.example/medical/Res11",
+       "diastolic": {
+        "units": "mmHg",
+        "value": 71.0
+       },
+       "systolic": {
+        "units": "mmHg",
+        "value": 111.0
+       }
+      }
+     ]
+    },
     {
      "id": "http://my.data.example/medical/Report1",
      "reportNo": "one",
@@ -289,40 +622,80 @@
        }
       }
      ]
-    },
-    {
-     "id": "http://my.data.example/medical/Report2",
-     "reportNo": "two",
-     "results": [
-      {
-       "id": "http://my.data.example/medical/Res11",
-       "diastolic": {
-        "units": "mmHg",
-        "value": 71.0
-       },
-       "systolic": {
-        "units": "mmHg",
-        "value": 111.0
-       }
-      },
-      {
-       "id": "http://my.data.example/medical/Res10",
-       "diastolic": {
-        "units": "mmHg",
-        "value": 70.0
-       },
-       "systolic": {
-        "units": "mmHg",
-        "value": 110.0
-       }
-      }
-     ]
     }
    ]
   },
   "linkml_json": {
    "id": "tag:BPfhir123",
    "item": [
+    {
+     "type": "fhir:DiagnosticReport",
+     "status": "final",
+     "subject": {
+      "patient_name": "Sue"
+     },
+     "coding": {
+      "code": "sct:Blood_Pressure"
+     },
+     "component": [
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Systolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 110.0,
+        "units": "mmHg"
+       }
+      },
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Diastolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 70.0,
+        "units": "mmHg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "fhir:DiagnosticReport",
+     "status": "final",
+     "subject": {
+      "patient_name": "Sue"
+     },
+     "coding": {
+      "code": "sct:Blood_Pressure"
+     },
+     "component": [
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Systolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 111.0,
+        "units": "mmHg"
+       }
+      },
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Diastolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 71.0,
+        "units": "mmHg"
+       }
+      }
+     ]
+    },
     {
      "type": "fhir:DiagnosticReport",
      "status": "final",
@@ -390,78 +763,10 @@
        }
       }
      ]
-    },
-    {
-     "type": "fhir:DiagnosticReport",
-     "status": "final",
-     "subject": {
-      "patient_name": "Sue"
-     },
-     "coding": {
-      "code": "sct:Blood_Pressure"
-     },
-     "component": [
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Systolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 111.0,
-        "units": "mmHg"
-       }
-      },
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Diastolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 71.0,
-        "units": "mmHg"
-       }
-      }
-     ]
-    },
-    {
-     "type": "fhir:DiagnosticReport",
-     "status": "final",
-     "subject": {
-      "patient_name": "Sue"
-     },
-     "coding": {
-      "code": "sct:Blood_Pressure"
-     },
-     "component": [
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Systolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 110.0,
-        "units": "mmHg"
-       }
-      },
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Diastolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 70.0,
-        "units": "mmHg"
-       }
-      }
-     ]
     }
    ]
   },
-  "shexmap_turtle": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n\n<tag:BPfhir123> fhir:item [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"100\"^^<http://www.w3.org/2001/XMLSchema#float> ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"60\"^^<http://www.w3.org/2001/XMLSchema#float> ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"101\"^^<http://www.w3.org/2001/XMLSchema#float> ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"61\"^^<http://www.w3.org/2001/XMLSchema#float> ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"110\"^^<http://www.w3.org/2001/XMLSchema#float> ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"70\"^^<http://www.w3.org/2001/XMLSchema#float> ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"111\"^^<http://www.w3.org/2001/XMLSchema#float> ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"71\"^^<http://www.w3.org/2001/XMLSchema#float> ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ] .",
+  "shexmap_turtle": "@prefix fhir: <http://hl7.org/fhir-rdf/> .\n@prefix sct: <http://snomed.info/sct/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:BPfhir123> fhir:item [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"100\"^^xsd:float ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"60\"^^xsd:float ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"101\"^^xsd:float ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"61\"^^xsd:float ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"110\"^^xsd:float ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"70\"^^xsd:float ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ],\n        [ a fhir:DiagnosticReport ;\n            fhir:coding [ fhir:code sct:Blood_Pressure ] ;\n            fhir:component [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Systolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"111\"^^xsd:float ] ],\n                [ a fhir:Observation ;\n                    fhir:coding [ fhir:code sct:Diastolic_Blood_Pressure ] ;\n                    fhir:valueQuantity [ a fhir:Quantity ;\n                            fhir:units \"mmHg\" ;\n                            fhir:value \"71\"^^xsd:float ] ] ;\n            fhir:status \"final\" ;\n            fhir:subject [ fhir:Patient.name \"Sue\" ] ] .",
   "bindings": [
    {
     "http://shex.io/extensions/Map/#BPDAM-name": {
@@ -565,7 +870,173 @@
     ]
    ]
   ],
-  "analysis": "warning: bp:reports is bound (at each :reports) but the output never reads it\nwarning: bp:reportNo is bound (at each :reports) but the output never reads it\nwarning: bp:bp is bound (at each :reports / :results) but the output never reads it\nwarning: http://abc.example/someConstant is bound (at each :reports / :results) but the output never reads it"
+  "analysis": "warning: bp:reports is bound (at each :reports) but the output never reads it\nwarning: bp:reportNo is bound (at each :reports) but the output never reads it\nwarning: bp:bp is bound (at each :reports / :results) but the output never reads it\nwarning: http://abc.example/someConstant is bound (at each :reports / :results) but the output never reads it",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "dam": "http://dam.example/med#",
+   "linkml": "https://w3id.org/linkml/",
+   "@vocab": "http://dam.example/med#",
+   "diastolic": {
+    "@type": "@id",
+    "@id": "diastolic"
+   },
+   "id": "@id",
+   "systolic": {
+    "@type": "@id",
+    "@id": "systolic"
+   },
+   "name": {
+    "@id": "name"
+   },
+   "reports": {
+    "@type": "@id",
+    "@id": "reports",
+    "@container": "@set"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "reportNo": {
+    "@id": "reportNo"
+   },
+   "results": {
+    "@type": "@id",
+    "@id": "results",
+    "@container": "@set"
+   },
+   "BPunits": {
+    "@id": "BPunits"
+   },
+   "Patient": {
+    "@id": "Patient"
+   },
+   "Reading": {
+    "@id": "Reading"
+   },
+   "Report": {
+    "@id": "Report"
+   }
+  },
+  "source_frame": {
+   "@id": "http://my.data.example/medical/PatientX",
+   "reports": {
+    "@embed": "@always",
+    "@id": {},
+    "results": {
+     "@embed": "@always",
+     "@id": {},
+     "systolic": {
+      "@embed": "@always",
+      "@id": {}
+     },
+     "diastolic": {
+      "@embed": "@always",
+      "@id": {}
+     }
+    }
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "fhir": "http://hl7.org/fhir-rdf/",
+   "linkml": "https://w3id.org/linkml/",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "sct": "http://snomed.info/sct/",
+   "@vocab": "http://hl7.org/fhir-rdf/",
+   "code": {
+    "@type": "@id",
+    "@id": "code"
+   },
+   "id": "@id",
+   "item": {
+    "@type": "@id",
+    "@id": "item",
+    "@container": "@set"
+   },
+   "coding": {
+    "@type": "@id",
+    "@id": "coding"
+   },
+   "type": {
+    "@type": "@id",
+    "@id": "rdf:type"
+   },
+   "valueQuantity": {
+    "@type": "@id",
+    "@id": "valueQuantity"
+   },
+   "component": {
+    "@type": "@id",
+    "@id": "component",
+    "@container": "@set"
+   },
+   "status": {
+    "@id": "status"
+   },
+   "subject": {
+    "@type": "@id",
+    "@id": "subject"
+   },
+   "patient_name": {
+    "@id": "Patient.name"
+   },
+   "units": {
+    "@id": "units"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Coding": {
+    "@id": "Coding"
+   },
+   "Collector": {
+    "@id": "Collector"
+   },
+   "Component": {
+    "@id": "Component"
+   },
+   "DiagnosticReport": {
+    "@id": "DiagnosticReport"
+   },
+   "Patient": {
+    "@id": "Patient"
+   },
+   "Quantity": {
+    "@id": "Quantity"
+   }
+  },
+  "target_frame": {
+   "@id": "tag:BPfhir123",
+   "item": {
+    "@embed": "@always",
+    "@id": {},
+    "subject": {
+     "@embed": "@always",
+     "@id": {}
+    },
+    "coding": {
+     "@embed": "@always",
+     "@id": {}
+    },
+    "component": {
+     "@embed": "@always",
+     "@id": {},
+     "coding": {
+      "@embed": "@always",
+      "@id": {}
+     },
+     "valueQuantity": {
+      "@embed": "@always",
+      "@id": {}
+     }
+    }
+   }
+  }
  },
  {
   "case": "personinfo",
@@ -594,6 +1065,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -604,7 +1090,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix ns2: <http://schema.org/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> ns1:organizations <http://example.org/ror/1> ;\n    ns1:persons <http://example.org/P/001>,\n        <http://example.org/P/002>,\n        <http://example.org/P/003> .\n\n<http://example.org/ror/1> ns2:name \"Acme\" .\n\n<C:001> ns2:name \"c1\",\n        \"c1 (renamed)\" .\n\n<http://example.org/P/001> ns2:email \"fred.bloggs@example.com\" ;\n    ns2:gender \"nonbinary man\" ;\n    ns2:name \"fred bloggs\" ;\n    ns1:age_in_years 33 ;\n    ns1:aliases \"a\",\n        \"b\" ;\n    ns1:current_address [ ns1:city \"oaktown\" ;\n            ns1:street \"1 oak street\" ] ;\n    ns1:has_familial_relationships [ ns1:related_to <http://example.org/P/003> ;\n            ns1:type \"CHILD_OF\" ],\n        [ ns1:related_to <http://example.org/P/002> ;\n            ns1:type \"SIBLING_OF\" ] ;\n    ns1:has_important_life_events ( [ ns1:event_name \"BIRTH\" ;\n                ns1:important_event_date \"1990-01-01\"^^xsd:date ] [ ns1:event_name \"PASSED_DRIVING_TEST\" ;\n                ns1:important_event_date \"2014-03-31\"^^xsd:date ] [ ns1:event_name \"FIRST_CAR_ACCIDENT\" ;\n                ns1:important_event_date \"2015-01-25\"^^xsd:date ] ) ;\n    ns1:has_medical_history [ ns1:diagnosis <C:002> ],\n        [ ns1:diagnosis <C:001> ] ;\n    ns1:secondary_email \"frederick.b.loggs@home.com\" .\n\n<http://example.org/P/002> ns2:name \"Alison Wu\" ;\n    ns1:has_familial_relationships [ ns1:related_to <http://example.org/P/003> ;\n            ns1:type \"CHILD_OF\" ],\n        [ ns1:related_to <http://example.org/P/001> ;\n            ns1:type \"SIBLING_OF\" ] ;\n    ns1:has_medical_history [ ns1:diagnosis <C:001> ] .\n\n<http://example.org/P/003> ns2:name \"Mr. Blobby\" ;\n    ns1:has_familial_relationships [ ns1:related_to <http://example.org/P/001> ;\n            ns1:type \"PARENT_OF\" ],\n        [ ns1:related_to <http://example.org/P/002> ;\n            ns1:type \"PARENT_OF\" ] .\n\n",
+  "source_rdf": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:organizations <http://example.org/ror/1> ;\n    pi:persons P:001,\n        P:002,\n        P:003 .\n\n<http://example.org/ror/1> schema:name \"Acme\" .\n\n<C:001> schema:name \"c1\",\n        \"c1 (renamed)\" .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:gender \"nonbinary man\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age_in_years 33 ;\n    pi:aliases \"a\",\n        \"b\" ;\n    pi:current_address [ pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:has_familial_relationships [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ],\n        [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ] ;\n    pi:has_important_life_events ( [ pi:event_name \"BIRTH\" ;\n                pi:important_event_date \"1990-01-01\"^^xsd:date ] [ pi:event_name \"PASSED_DRIVING_TEST\" ;\n                pi:important_event_date \"2014-03-31\"^^xsd:date ] [ pi:event_name \"FIRST_CAR_ACCIDENT\" ;\n                pi:important_event_date \"2015-01-25\"^^xsd:date ] ) ;\n    pi:has_medical_history [ pi:diagnosis <C:001> ],\n        [ pi:diagnosis <C:002> ] ;\n    pi:secondary_email \"frederick.b.loggs@home.com\" .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ] ;\n    pi:has_medical_history [ pi:diagnosis <C:001> ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ] .",
   "source_json": {
    "persons": [
     {
@@ -778,7 +1264,7 @@
     }
    ]
   },
-  "shexmap_turtle": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix schema: <http://schema.org/> .\n\n<tag:container> pi:agents P:001,\n        P:002,\n        P:003 .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age \"33 years\" ;\n    pi:current_address [ pi:address_of \"foo\" ;\n            pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:driving_since \"2014-03-31\"^^<http://www.w3.org/2001/XMLSchema#date> ;\n    pi:first_known_event \"1990-01-01\"^^<http://www.w3.org/2001/XMLSchema#date> ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ] .",
+  "shexmap_turtle": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:agents P:001,\n        P:002,\n        P:003 .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age \"33 years\" ;\n    pi:current_address [ pi:address_of \"foo\" ;\n            pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:driving_since \"2014-03-31\"^^xsd:date ;\n    pi:first_known_event \"1990-01-01\"^^xsd:date ;\n    pi:has_familial_relationships [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ],\n        [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ] .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ] .",
   "bindings": [
    {},
    [
@@ -814,16 +1300,16 @@
       {
        "@node": "_:n3-19",
        "http://example.org/vars#relType": {
-        "value": "CHILD_OF"
+        "value": "SIBLING_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/003"
+       "http://example.org/vars#relative": "http://example.org/P/002"
       },
       {
        "@node": "_:n3-20",
        "http://example.org/vars#relType": {
-        "value": "SIBLING_OF"
+        "value": "CHILD_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/002"
+       "http://example.org/vars#relative": "http://example.org/P/003"
       }
      ]
     ],
@@ -877,7 +1363,531 @@
     ]
    ]
   ],
-  "analysis": "error: pi:driving_since reads v:drivingSince, which the input schema never binds\nerror: pi:first_known_event reads v:firstEvent, which the input schema never binds\nerror: pi:death_date reads v:died, which the input schema never binds"
+  "analysis": "error: pi:driving_since reads v:drivingSince, which the input schema never binds\nerror: pi:first_known_event reads v:firstEvent, which the input schema never binds\nerror: pi:death_date reads v:died, which the input schema never binds",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "CODE": "http://example.org/code/",
+   "GEO": "http://example.org/geoloc/",
+   "GSSO": {
+    "@id": "http://purl.obolibrary.org/obo/GSSO_",
+    "@prefix": true
+   },
+   "P": "http://example.org/P/",
+   "ROR": "http://example.org/ror/",
+   "famrel": "https://example.org/FamilialRelations#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "prov": "http://www.w3.org/ns/prov#",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+   "schema": "http://schema.org/",
+   "skos": "http://www.w3.org/2004/02/skos/core#",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "age_in_years": {
+    "@type": "xsd:integer",
+    "@id": "age_in_years"
+   },
+   "birth_date": {
+    "@id": "schema:birthDate"
+   },
+   "city": {
+    "@id": "city"
+   },
+   "current_address": {
+    "@type": "@id",
+    "@id": "current_address"
+   },
+   "description": {
+    "@id": "schema:description"
+   },
+   "diagnosis": {
+    "@type": "@id",
+    "@id": "diagnosis"
+   },
+   "duration": {
+    "@type": "xsd:float",
+    "@id": "duration"
+   },
+   "employed_at": {
+    "@type": "@id",
+    "@id": "employed_at"
+   },
+   "ended_at_time": {
+    "@type": "xsd:date",
+    "@id": "prov:endedAtTime"
+   },
+   "event_name": {
+    "@id": "event_name"
+   },
+   "founding_date": {
+    "@id": "founding_date"
+   },
+   "founding_location": {
+    "@type": "@id",
+    "@id": "founding_location"
+   },
+   "gender": {
+    "@id": "schema:gender"
+   },
+   "has_employment_history": {
+    "@type": "@id",
+    "@id": "has_employment_history",
+    "@container": "@set"
+   },
+   "has_familial_relationships": {
+    "@type": "@id",
+    "@id": "has_familial_relationships",
+    "@container": "@set"
+   },
+   "has_important_life_events": {
+    "@id": "has_important_life_events",
+    "@container": "@list"
+   },
+   "has_medical_history": {
+    "@type": "@id",
+    "@id": "has_medical_history",
+    "@container": "@set"
+   },
+   "aliases": {
+    "@id": "aliases",
+    "@container": "@set"
+   },
+   "id": "@id",
+   "image": {
+    "@id": "schema:image"
+   },
+   "important_event_date": {
+    "@type": "xsd:date",
+    "@id": "important_event_date"
+   },
+   "in_location": {
+    "@type": "@id",
+    "@id": "in_location"
+   },
+   "is_current": {
+    "@type": "xsd:boolean",
+    "@id": "is_current"
+   },
+   "mission_statement": {
+    "@id": "mission_statement"
+   },
+   "name": {
+    "@id": "schema:name"
+   },
+   "organizations": {
+    "@type": "@id",
+    "@id": "organizations",
+    "@container": "@set"
+   },
+   "persons": {
+    "@type": "@id",
+    "@id": "persons",
+    "@container": "@set"
+   },
+   "postal_code": {
+    "@id": "postal_code"
+   },
+   "primary_email": {
+    "@id": "schema:email"
+   },
+   "procedure": {
+    "@type": "@id",
+    "@id": "procedure"
+   },
+   "related_to": {
+    "@id": "related_to",
+    "@type": "@id"
+   },
+   "secondary_email": {
+    "@id": "secondary_email"
+   },
+   "started_at_time": {
+    "@type": "xsd:date",
+    "@id": "prov:startedAtTime"
+   },
+   "street": {
+    "@id": "street"
+   },
+   "type": {
+    "@id": "type"
+   },
+   "Address": {
+    "@id": "schema:PostalAddress"
+   },
+   "Concept": {
+    "@id": "Concept"
+   },
+   "Container": {
+    "@id": "Container"
+   },
+   "DiagnosisConcept": {
+    "@id": "DiagnosisConcept"
+   },
+   "EmploymentEvent": {
+    "@id": "EmploymentEvent"
+   },
+   "Event": {
+    "@id": "Event"
+   },
+   "FamilialRelationship": {
+    "@id": "FamilialRelationship",
+    "@context": {
+     "related_to": {
+      "@id": "related_to",
+      "@type": "@id"
+     }
+    }
+   },
+   "HasAliases": {
+    "@id": "HasAliases"
+   },
+   "ImportantLifeEvent": {
+    "@id": "ImportantLifeEvent"
+   },
+   "MedicalEvent": {
+    "@id": "MedicalEvent"
+   },
+   "NamedThing": {
+    "@id": "NamedThing"
+   },
+   "Organization": {
+    "@id": "schema:Organization"
+   },
+   "Person": {
+    "@id": "schema:Person"
+   },
+   "Place": {
+    "@id": "Place"
+   },
+   "ProcedureConcept": {
+    "@id": "ProcedureConcept"
+   },
+   "Relationship": {
+    "@id": "Relationship"
+   },
+   "WithLocation": {
+    "@id": "WithLocation"
+   }
+  },
+  "source_frame": {
+   "@id": "tag:container",
+   "persons": {
+    "@embed": "@always",
+    "@id": {},
+    "current_address": {
+     "@embed": "@always",
+     "@id": {}
+    },
+    "has_employment_history": {
+     "@embed": "@always",
+     "@id": {},
+     "employed_at": {
+      "@embed": "@never"
+     }
+    },
+    "has_familial_relationships": {
+     "@embed": "@always",
+     "@id": {},
+     "related_to": {
+      "@embed": "@never"
+     }
+    },
+    "has_medical_history": {
+     "@embed": "@always",
+     "@id": {},
+     "in_location": {
+      "@embed": "@never"
+     },
+     "diagnosis": {
+      "@embed": "@always",
+      "@id": {}
+     },
+     "procedure": {
+      "@embed": "@always",
+      "@id": {}
+     }
+    },
+    "has_important_life_events": {
+     "@embed": "@always",
+     "@id": {}
+    }
+   },
+   "organizations": {
+    "@embed": "@always",
+    "@id": {},
+    "founding_location": {
+     "@embed": "@never"
+    }
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "CODE": "http://example.org/code/",
+   "GEO": "http://example.org/geoloc/",
+   "GSSO": {
+    "@id": "http://purl.obolibrary.org/obo/GSSO_",
+    "@prefix": true
+   },
+   "P": "http://example.org/P/",
+   "ROR": "http://example.org/ror/",
+   "famrel": "https://example.org/FamilialRelations#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "prov": "http://www.w3.org/ns/prov#",
+   "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+   "schema": "http://schema.org/",
+   "skos": "http://www.w3.org/2004/02/skos/core#",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "address_of": {
+    "@id": "address_of"
+   },
+   "age": {
+    "@id": "age"
+   },
+   "agents": {
+    "@type": "@id",
+    "@id": "agents",
+    "@container": "@set"
+   },
+   "birth_date": {
+    "@type": "xsd:date",
+    "@id": "schema:birthDate"
+   },
+   "city": {
+    "@id": "city"
+   },
+   "current_address": {
+    "@type": "@id",
+    "@id": "current_address"
+   },
+   "death_date": {
+    "@type": "xsd:date",
+    "@id": "death_date"
+   },
+   "description": {
+    "@id": "schema:description"
+   },
+   "diagnosis": {
+    "@type": "@id",
+    "@id": "diagnosis"
+   },
+   "driving_since": {
+    "@type": "xsd:date",
+    "@id": "driving_since"
+   },
+   "duration": {
+    "@type": "xsd:float",
+    "@id": "duration"
+   },
+   "employed_at": {
+    "@type": "@id",
+    "@id": "employed_at"
+   },
+   "ended_at_time": {
+    "@type": "xsd:date",
+    "@id": "prov:endedAtTime"
+   },
+   "first_known_event": {
+    "@type": "xsd:date",
+    "@id": "first_known_event"
+   },
+   "founding_date": {
+    "@id": "founding_date"
+   },
+   "founding_location": {
+    "@type": "@id",
+    "@id": "founding_location"
+   },
+   "gender": {
+    "@context": {
+     "text": "skos:notation",
+     "description": "skos:prefLabel",
+     "meaning": "@id"
+    },
+    "@id": "schema:gender"
+   },
+   "has_employment_history": {
+    "@type": "@id",
+    "@id": "has_employment_history",
+    "@container": "@set"
+   },
+   "has_familial_relationships": {
+    "@type": "@id",
+    "@id": "has_familial_relationships",
+    "@container": "@set"
+   },
+   "has_medical_history": {
+    "@type": "@id",
+    "@id": "has_medical_history",
+    "@container": "@set"
+   },
+   "aliases": {
+    "@id": "aliases",
+    "@container": "@set"
+   },
+   "id": "@id",
+   "image": {
+    "@id": "schema:image"
+   },
+   "in_location": {
+    "@type": "@id",
+    "@id": "in_location"
+   },
+   "is_current": {
+    "@type": "xsd:boolean",
+    "@id": "is_current"
+   },
+   "label": {
+    "@id": "schema:name"
+   },
+   "mission_statement": {
+    "@id": "mission_statement"
+   },
+   "organizations": {
+    "@type": "@id",
+    "@id": "organizations",
+    "@container": "@set"
+   },
+   "parents": {
+    "@id": "parents",
+    "@container": "@set"
+   },
+   "postal_code": {
+    "@id": "postal_code"
+   },
+   "primary_email": {
+    "@id": "schema:email"
+   },
+   "procedure": {
+    "@type": "@id",
+    "@id": "procedure"
+   },
+   "related_to": {
+    "@id": "related_to",
+    "@type": "@id"
+   },
+   "secondary_email": {
+    "@id": "schema:email"
+   },
+   "started_at_time": {
+    "@type": "xsd:date",
+    "@id": "prov:startedAtTime"
+   },
+   "street": {
+    "@id": "street"
+   },
+   "type": {
+    "@id": "type"
+   },
+   "Address": {
+    "@id": "schema:PostalAddress"
+   },
+   "Agent": {
+    "@id": "schema:Person"
+   },
+   "Concept": {
+    "@id": "Concept"
+   },
+   "Container": {
+    "@id": "Container"
+   },
+   "DiagnosisConcept": {
+    "@id": "DiagnosisConcept"
+   },
+   "EmploymentEvent": {
+    "@id": "EmploymentEvent"
+   },
+   "Entity": {
+    "@id": "Entity"
+   },
+   "Event": {
+    "@id": "Event"
+   },
+   "FamilialRelationship": {
+    "@id": "FamilialRelationship",
+    "@context": {
+     "related_to": {
+      "@id": "related_to",
+      "@type": "@id"
+     }
+    }
+   },
+   "HasAliases": {
+    "@id": "HasAliases"
+   },
+   "MedicalEvent": {
+    "@id": "MedicalEvent"
+   },
+   "NamedThing": {
+    "@id": "NamedThing"
+   },
+   "Organization": {
+    "@id": "schema:Organization"
+   },
+   "Place": {
+    "@id": "Place"
+   },
+   "ProcedureConcept": {
+    "@id": "ProcedureConcept"
+   },
+   "Relationship": {
+    "@id": "Relationship"
+   },
+   "WithLocation": {
+    "@id": "WithLocation"
+   }
+  },
+  "target_frame": {
+   "@id": "tag:container",
+   "agents": {
+    "@embed": "@always",
+    "@id": {},
+    "current_address": {
+     "@embed": "@always",
+     "@id": {},
+     "address_of": {
+      "@embed": "@never"
+     }
+    },
+    "has_employment_history": {
+     "@embed": "@always",
+     "@id": {},
+     "employed_at": {
+      "@embed": "@never"
+     }
+    },
+    "has_familial_relationships": {
+     "@embed": "@always",
+     "@id": {},
+     "related_to": {
+      "@embed": "@never"
+     }
+    },
+    "has_medical_history": {
+     "@embed": "@always",
+     "@id": {},
+     "in_location": {
+      "@embed": "@never"
+     },
+     "diagnosis": {
+      "@embed": "@always",
+      "@id": {}
+     },
+     "procedure": {
+      "@embed": "@always",
+      "@id": {}
+     }
+    }
+   },
+   "organizations": {
+    "@embed": "@always",
+    "@id": {},
+    "founding_location": {
+     "@embed": "@never"
+    }
+   }
+  }
  },
  {
   "case": "measurements",
@@ -906,6 +1916,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -916,7 +1941,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> ns1:height [ ns1:unit \"cm\" ;\n            ns1:value \"172\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> pi:height [ pi:unit \"cm\" ;\n            pi:value \"172\"^^xsd:float ] .",
   "source_json": {
    "id": "P:1",
    "height": {
@@ -928,14 +1953,62 @@
    "id": "P:1",
    "height_in_cm": 172.0
   },
-  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n\n<P:1> flat:height_in_cm \"172\"^^<http://www.w3.org/2001/XMLSchema#float> .",
+  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> flat:height_in_cm \"172\"^^xsd:float .",
   "bindings": {
    "http://example.org/vars#value": {
     "value": "172",
     "type": "http://www.w3.org/2001/XMLSchema#float"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:1",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:1"
+  }
  },
  {
   "case": "measurements",
@@ -959,6 +2032,16 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -969,7 +2052,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> ns1:height [ ns1:unit \"m\" ;\n            ns1:value \"1.72E0\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> pi:height [ pi:unit \"m\" ;\n            pi:value \"1.72E0\"^^xsd:float ] .",
   "source_json": {
    "id": "P:2",
    "height": {
@@ -983,7 +2066,55 @@
   },
   "shexmap_turtle": "",
   "bindings": {},
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:2",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:2"
+  }
  },
  {
   "case": "measurements",
@@ -1012,6 +2143,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -1022,7 +2168,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> ns1:height [ ns1:unit \"cm\" ;\n            ns1:value \"172\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> pi:height [ pi:unit \"cm\" ;\n            pi:value \"172\"^^xsd:float ] .",
   "source_json": {
    "id": "P:1",
    "height": {
@@ -1034,7 +2180,7 @@
    "id": "P:1",
    "height_in_cm": 172.0
   },
-  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n\n<P:1> flat:height_in_cm \"172\"^^<http://www.w3.org/2001/XMLSchema#float> .",
+  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> flat:height_in_cm \"172\"^^xsd:float .",
   "bindings": {
    "http://example.org/vars#value": {
     "value": "172",
@@ -1044,7 +2190,55 @@
     "value": "cm"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:1",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:1"
+  }
  },
  {
   "case": "measurements",
@@ -1073,6 +2267,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -1083,7 +2292,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> ns1:height [ ns1:unit \"m\" ;\n            ns1:value \"1.72E0\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> pi:height [ pi:unit \"m\" ;\n            pi:value \"1.72E0\"^^xsd:float ] .",
   "source_json": {
    "id": "P:2",
    "height": {
@@ -1095,7 +2304,7 @@
    "id": "P:2",
    "height_in_cm": 172.0
   },
-  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n\n<P:2> flat:height_in_cm \"172\"^^<http://www.w3.org/2001/XMLSchema#float> .",
+  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> flat:height_in_cm \"172\"^^xsd:float .",
   "bindings": {
    "http://example.org/vars#value": {
     "value": "1.72E0",
@@ -1105,7 +2314,55 @@
     "value": "m"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:2",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:2"
+  }
  },
  {
   "case": "measurements",
@@ -1134,6 +2391,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -1144,7 +2416,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> ns1:height [ ns1:unit \"cm\" ;\n            ns1:value \"172\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> pi:height [ pi:unit \"cm\" ;\n            pi:value \"172\"^^xsd:float ] .",
   "source_json": {
    "id": "P:1",
    "height": {
@@ -1156,7 +2428,7 @@
    "id": "P:1",
    "height_in_cm": 172.0
   },
-  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n\n<P:1> flat:height_in_cm \"172.0\"^^<http://www.w3.org/2001/XMLSchema#float> .",
+  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:1> flat:height_in_cm \"172.0\"^^xsd:float .",
   "bindings": {
    "http://example.org/vars#value": {
     "value": "172",
@@ -1166,7 +2438,55 @@
     "value": "cm"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:1",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:1"
+  }
  },
  {
   "case": "measurements",
@@ -1195,6 +2515,21 @@
     "detail": ""
    },
    {
+    "name": "the input YAML, expanded with the input @context, is the input Turtle",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "framing the input Turtle as YAML and expanding it again loses nothing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the output Turtle, framed as YAML, is linkml-map's output (ignoring list order and nulls)",
+    "ok": true,
+    "detail": ""
+   },
+   {
     "name": "the schemas and their separate SemActs add up to the inline schemas",
     "ok": true,
     "detail": ""
@@ -1205,7 +2540,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix ns1: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> ns1:height [ ns1:unit \"m\" ;\n            ns1:value \"1.72E0\"^^xsd:float ] .\n\n",
+  "source_rdf": "@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> pi:height [ pi:unit \"m\" ;\n            pi:value \"1.72E0\"^^xsd:float ] .",
   "source_json": {
    "id": "P:2",
    "height": {
@@ -1217,7 +2552,7 @@
    "id": "P:2",
    "height_in_cm": 172.0
   },
-  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n\n<P:2> flat:height_in_cm \"172.0\"^^<http://www.w3.org/2001/XMLSchema#float> .",
+  "shexmap_turtle": "@prefix flat: <https://w3id.org/linkml/examples/quantity_value/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<P:2> flat:height_in_cm \"172.0\"^^xsd:float .",
   "bindings": {
    "http://example.org/vars#value": {
     "value": "1.72E0",
@@ -1227,6 +2562,54 @@
     "value": "m"
    }
   },
-  "analysis": "ok: the schemas map coherently"
+  "analysis": "ok: the schemas map coherently",
+  "source_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "personinfo": "https://w3id.org/linkml/examples/personinfo/",
+   "@vocab": "https://w3id.org/linkml/examples/personinfo/",
+   "height": {
+    "@type": "@id",
+    "@id": "height"
+   },
+   "id": "@id",
+   "unit": {
+    "@id": "unit"
+   },
+   "value": {
+    "@type": "xsd:float",
+    "@id": "value"
+   },
+   "Person": {
+    "@id": "Person"
+   },
+   "QuantityValue": {
+    "@id": "QuantityValue"
+   }
+  },
+  "source_frame": {
+   "@id": "P:2",
+   "height": {
+    "@embed": "@always",
+    "@id": {}
+   }
+  },
+  "target_context": {
+   "xsd": "http://www.w3.org/2001/XMLSchema#",
+   "linkml": "https://w3id.org/linkml/",
+   "quantity_value": "https://w3id.org/linkml/examples/quantity_value/",
+   "@vocab": "https://w3id.org/linkml/examples/quantity_value/",
+   "height_in_cm": {
+    "@type": "xsd:float",
+    "@id": "height_in_cm"
+   },
+   "id": "@id",
+   "Person": {
+    "@id": "Person"
+   }
+  },
+  "target_frame": {
+   "@id": "P:2"
+  }
  }
 ]

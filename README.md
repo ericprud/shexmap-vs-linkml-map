@@ -18,6 +18,12 @@ Needs `../../linkml/linkml-map`, and a built shex.js that has `%Map` extension c
 `cases.yaml` lists the runs. `bridge.py` turns RDF into the JSON linkml-map reads (JSON-LD
 framing) and its output back into RDF, from the LinkML schemas; linkml-map has no RDF loader.
 
+## One input, one output
+
+ShExMap reads and writes Turtle, linkml-map YAML. `run.py` checks that each pair is the same data:
+the YAML expanded with its `@context` is the Turtle, and framing the Turtle loses nothing. The
+page shows either form, and the `@context` and frame, which `results.json` records.
+
 ## SemActs in separate documents
 
 `cases/*/shexmap/separate/` has each ShExMap schema without its SemActs, and `<name>.semacts.ttl`

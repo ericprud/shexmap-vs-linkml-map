@@ -51,8 +51,9 @@ def json_to_rdf(obj, ctx, root=None):
 
 def frame(sv, cls, seen=()):
     """The frame of a class: nested objects where the schema inlines them, bare
-    references where it doesn't (or where a class would nest in itself)."""
-    out = {}
+    references where it doesn't (or where a class would nest in itself).  `@id: {}` matches
+    any node; without it a node having none of the nested properties would be left out."""
+    out = {"@id": {}}
     for slot in sv.class_induced_slots(cls):
         if slot.range in sv.all_classes():
             inline = sv.is_inlined(slot) and slot.range not in seen
@@ -60,10 +61,14 @@ def frame(sv, cls, seen=()):
     return out
 
 
+def root_frame(schema_path, cls, root):
+    return {**frame(SchemaView(str(schema_path)), cls), "@id": root}
+
+
 def rdf_to_json(graph, schema_path, cls, root, overrides=None):
     sv, ctx = SchemaView(str(schema_path)), context(schema_path, overrides)
     expanded = jsonld.from_rdf(graph.serialize(format="nt"), {"format": "application/n-quads", "useRdfType": True})
-    framed = jsonld.frame(expanded, {"@context": ctx, "@id": root, **frame(sv, cls)},
+    framed = jsonld.frame(expanded, {"@context": ctx, **root_frame(schema_path, cls, root)},
                           {"omitGraph": True, "omitDefault": True})
     framed.pop("@context", None)
     if not sv.get_identifier_slot(cls):
