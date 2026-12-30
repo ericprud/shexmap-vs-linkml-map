@@ -89,14 +89,16 @@ def main():
             source, context(folder / "linkml" / job["linkml"]["source"], job.get("source_context")), job["node"])
         prepared.append((rdf, given, answered, graph))
 
-    shexmap = node([{"input": str(f / "shexmap" / j["shexmap"][0]), "output": str(f / "shexmap" / j["shexmap"][1]),
-                     "data": rdf.serialize(format="turtle"), "node": j["node"], "root": j["root"], "statics": j.get("statics")}
-                    for (_, f, j), (rdf, *_) in zip(todo, prepared)])
+    jobs = [{"input": str(f / "shexmap" / j["shexmap"][0]), "output": str(f / "shexmap" / j["shexmap"][1]),
+              "data": rdf.serialize(format="turtle"), "node": j["node"], "root": j["root"], "statics": j.get("statics")}
+             for (_, f, j), (rdf, *_) in zip(todo, prepared)]
+    shexmap = node(jobs)
+    separate = node([{**j, "separate": True} for j in jobs])
     conform = node([{"schema": str(f / "shexmap" / j["shexmap"][1]), "data": g.serialize(format="turtle"), "node": j["root"]}
                     for (_, f, j), (_, _, _, g) in zip(todo, prepared)])
 
     results, failed = [], 0
-    for (case, folder, job), (rdf, given, answered, lgraph), sx, conf in zip(todo, prepared, shexmap, conform):
+    for (case, folder, job), (rdf, given, answered, lgraph), sx, sep, conf in zip(todo, prepared, shexmap, separate, conform):
         checks = []
 
         def check(name, problem):
@@ -132,6 +134,10 @@ def main():
             report = validate(obj, str(tgt), k["target_class"])
             check("the ShExMap output conforms to the LinkML target schema",
                   "; ".join(r.message for r in report.results))
+        check("the schemas and their separate SemActs add up to the inline schemas",
+              sep.get("error") or ", ".join(sep["differs"]))
+        check("ShExMap gives the same graph with the SemActs in separate documents",
+              sep.get("error") or diff(Graph().parse(data=sep["turtle"], format="turtle"), sgraph))
         results.append({"case": case["id"], "job": job["id"], "label": job["label"], "triples": len(sgraph),
                         "checks": checks, "source_rdf": rdf.serialize(format="turtle"),
                         "source_json": json.loads(json.dumps(given, default=str)),

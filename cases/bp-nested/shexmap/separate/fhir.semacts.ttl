@@ -1,0 +1,16 @@
+# SemActs for fhir.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<Patient>~fhir:Patient.name" ;
+      sa:code "bp:name" ] ,
+    [ sa:path "@<sysBP>~fhir:valueQuantity/valueExpr~fhir:value" ;
+      sa:code "bp:sysVal" ] ,
+    [ sa:path "@<sysBP>~fhir:valueQuantity/valueExpr~fhir:units" ;
+      sa:code "bp:sysUnits" ] ,
+    [ sa:path "@<diaBP>~fhir:valueQuantity/valueExpr~fhir:value" ;
+      sa:code "bp:diaVal" ] ,
+    [ sa:path "@<diaBP>~fhir:valueQuantity/valueExpr~fhir:units" ;
+      sa:code "bp:diaUnits" ] .

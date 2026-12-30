@@ -1,0 +1,18 @@
+# SemActs for dam.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<BPunitsDAM>~:name" ;
+      sa:code "regex(/(?<bp:family>[a-zA-Z]+), (?<bp:given>[a-zA-Z]+)/)" ] ,
+    [ sa:path "@<BPunitsDAM>~:systolic/valueExpr~:value" ;
+      sa:code "bp:sysVal" ] ,
+    [ sa:path "@<BPunitsDAM>~:systolic/valueExpr~:units" ;
+      sa:code "bp:sysUnits" ] ,
+    [ sa:path "@<BPunitsDAM>~:diastolic/valueExpr~:value" ;
+      sa:code "bp:diaVal" ] ,
+    [ sa:path "@<BPunitsDAM>~:diastolic/valueExpr~:units" ;
+      sa:code "bp:diaUnits" ] ,
+    [ sa:path "@<BPunitsDAM>~:someConstProp" ;
+      sa:code "<http://abc.example/someConstant>" ] .

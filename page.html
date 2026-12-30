@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShExMap and linkml-map</title>
-<meta name="claude:search" content="A technical comparison of two schema-to-schema mapping languages, ShExMap and linkml-map. Four worked examples are shown side by side with their schemas, mapping code, input, output and test results; pick an example and a file to read. It also describes a way for ShExMap to call other ShEx extensions for arithmetic. Black and white with one mint field.">
+<meta name="claude:search" content="A technical comparison of two schema-to-schema mapping languages, ShExMap and linkml-map. Four worked examples are shown side by side with their schemas, mapping code, input, output and test results; pick an example and a file to read, and switch the ShExMap semantic actions between inline and separate documents. It also describes a way for ShExMap to call other ShEx extensions for arithmetic. Black and white with one mint field.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&family=JetBrains+Mono&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#f4f4f4);--mint:light-dark(#b8f5d0,#0d3a22);--mark:light-dark(#b8f5d0,#14552f);--soft:light-dark(#555,#aaa);--line:light-dark(#000,#666);--bad:light-dark(#b00020,#ff8a8a)}
@@ -42,6 +42,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible,pre:focus-visible{out
 .side h3{padding:12px 14px 0}
 .side .row{padding:8px 14px 0;margin:0 0 4px}
 .side button{font-size:13.5px;padding:6px 10px;border-width:1.5px}
+.side .top{min-height:54px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 0}
+.side .top h3{padding:0}
+#separate{display:inline-flex;align-items:center;gap:10px;border-color:transparent;background:none;color:var(--ink);padding-inline:4px}
+#separate i{flex:none;width:38px;height:22px;border:2px solid var(--ink);border-radius:11px;padding:2px}
+#separate i::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+#separate[aria-checked=true] i{background:var(--mark)}
+#separate[aria-checked=true] i::before{margin-inline-start:16px}
 .side pre{height:440px;border-top:1px solid var(--line)}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .checks li{padding-inline-start:4.2em;text-indent:-4.2em}
@@ -73,7 +80,7 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
         <path d="M122 120H378"/><path d="M134 114l-8 6 8 6M366 114l8 6-8 6"/>
         <text class="s" x="222" y="108">variables</text>
       </svg>
-      <figcaption><b>ShExMap</b> marks up both schemas with shared variables. Matching the input binds them; the output schema is then built from them. There is no third document, and either schema can be the input.</figcaption>
+      <figcaption><b>ShExMap</b> marks up both schemas with shared variables. Matching the input binds them; the output schema is then built from them. The markup sits in the schemas, or in a document beside each one. Either schema can be the input.</figcaption>
     </figure>
     <figure>
       <svg viewBox="0 0 560 210" role="img" aria-label="linkml-map: a separate specification reads the source schema and fills the target schema">
@@ -90,13 +97,14 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
 <main>
 <section class="band" id="examples">
   <h2>The examples, side by side</h2>
-  <p>The highlighted text is the mapping; the rest is schema.</p>
+  <p>The highlighted text is the mapping; the rest is schema. The switch on the ShExMap box moves its SemActs into separate documents.</p>
   <div class="row" id="cases" role="group" aria-label="Example"></div>
   <h3 id="title" style="font-size:24px"></h3>
   <p id="origin" style="color:var(--soft)"></p>
   <div class="row" id="jobs" role="group" aria-label="Run"></div>
   <div class="notes"><p id="nx"></p><p id="nl"></p></div>
   <div class="pair" id="sides"></div>
+  <p id="sepnote" style="margin-top:18px" hidden><b>SemActs in separate documents.</b> Each schema loses its <code>%Map</code> codes, so it can be shared and updated without them. An RDF document for each schema (an <code>sa:Overlay</code>, from shex.js's <a href="https://github.com/shexjs/shex.js/tree/main/packages/semact-overlay">semact-overlay</a>) names each constraint with a ShapePath and gives its code. The schema still declares the prefixes the codes use, because that is where names in codes are looked up. If a shape or property is renamed, its paths must follow; a path that finds nothing is an error.</p>
   <div style="margin-top:22px"><h3>What was checked in this run</h3><ul class="checks" id="checks"></ul></div>
 </section>
 
@@ -174,7 +182,7 @@ const NOTES = {
          "The shipped expression returns nothing for metres. `unit_conversion` does the conversion declaratively, with no factor written down."]
 };
 const DIFF = [
-  ["Mapping lives in","`%Map` codes inside the two schemas","A YAML specification beside the two schemas"],
+  ["Mapping lives in","`%Map` codes inside the two schemas, or in a separate document for each","A YAML specification beside the two schemas"],
   ["Data","RDF graphs","JSON, YAML and tables; RDF only through a bridge"],
   ["Direction","Both, from the same schemas, while every code used is reversible","One. A strict inverter handles renames and unit conversions, but refuses expressions"],
   ["Choosing among similar things","Describe the one you want as a shape","Filter in an expression; for whole rows, `filter_rows`"],
@@ -200,7 +208,10 @@ function spec (t) {
     return esc(l);
   }).join("\n");
 }
-let ci = 0, ji = 0, open = [0, 0];
+function semacts (t) {
+  return esc(t).replace(/(sa:code )(&quot;&quot;&quot;[\s\S]*?&quot;&quot;&quot;|&quot;.*?&quot;(?= \])|'.*?'(?= \]))/g, "$1<mark>$2</mark>");
+}
+let ci = 0, ji = 0, open = ["", ""], separate = false;   // open: the tab showing on each side, by name
 function draw () {
   const c = D.cases[ci], j = c.jobs[ji];
   $("cases").innerHTML = D.cases.map((x, i) => `<button id="case-${i}" aria-pressed="${i === ci}">${esc(x.short)}</button>`).join("");
@@ -210,20 +221,25 @@ function draw () {
   $("nx").innerHTML = "<b>ShExMap.</b> " + code(NOTES[c.id][0]);
   $("nl").innerHTML = "<b>linkml-map.</b> " + code(NOTES[c.id][1]);
   $("sides").innerHTML = ["ShExMap", "linkml-map"].map((n, s) => {
-    const files = j.panes[s], at = Math.min(open[s], files.length - 1), f = files[at];
-    const body = f.kind === "shex" ? shex(f.text) : f.kind === "spec" ? spec(f.text) : esc(f.text);
-    return `<div class="side"><h3>${n}</h3><div class="row">${files.map((x, i) =>
+    const files = s === 0 && separate ? j.separate : j.panes[s], at = Math.max(0, files.findIndex(x => x.name === open[s])), f = files[at];
+    const body = f.kind === "shex" ? shex(f.text) : f.kind === "spec" ? spec(f.text) : f.kind === "semacts" ? semacts(f.text) : esc(f.text);
+    return `<div class="side"><div class="top"><h3>${n}</h3>${s ? "" : `<button id="separate" role="switch" aria-checked="${separate}"><i></i>Separate SemActs</button>`}</div><div class="row">${files.map((x, i) =>
       `<button id="f-${s}-${i}" aria-pressed="${i === at}">${esc(x.name)}</button>`).join("")}</div><pre tabindex="0">${body}</pre></div>`;
   }).join("");
+  $("sepnote").hidden = !separate;
   $("checks").innerHTML = j.checks.map(k => `<li class="${k.ok ? "" : "no"}"><b>${k.ok ? "Pass" : "Fail"}</b>${esc(k.name)}</li>`).join("")
     + (j.triples ? "" : "<li><b>Note</b>both outputs are empty here: neither mapping produces a height for metres</li>");
 }
 $("examples").addEventListener("click", e => {
   const id = (e.target.closest("button") || {}).id, m = id && id.split("-");
   if (!m) return;
-  if (m[0] === "case") { ci = +m[1]; ji = 0; open = [0, 0]; }
+  if (m[0] === "case") { ci = +m[1]; ji = 0; open = ["", ""]; }
   else if (m[0] === "job") ji = +m[1];
-  else open[+m[1]] = +m[2];
+  else if (id === "separate") {
+    separate = !separate;
+    if (!separate) open[0] = open[0].replace("SemActs", "schema");   // where those codes went
+  }
+  else open[+m[1]] = e.target.closest("button").textContent;
   draw();
   $(id).focus({preventScroll: true});
 });

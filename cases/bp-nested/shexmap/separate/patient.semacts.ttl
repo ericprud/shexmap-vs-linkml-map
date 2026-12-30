@@ -1,0 +1,24 @@
+# SemActs for patient.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<PatientDAM>~:name" ;
+      sa:code "bp:name" ] ,
+    [ sa:path "@<PatientDAM>~:reports" ;
+      sa:code "bp:reports" ] ,
+    [ sa:path "@<ReportsDAM>~:reportNo" ;
+      sa:code "bp:reportNo" ] ,
+    [ sa:path "@<ReportsDAM>~:results" ;
+      sa:code "bp:bp" ] ,
+    [ sa:path "@<BPunitsDAM>~:systolic/valueExpr~:value" ;
+      sa:code "bp:sysVal" ] ,
+    [ sa:path "@<BPunitsDAM>~:systolic/valueExpr~:units" ;
+      sa:code "bp:sysUnits" ] ,
+    [ sa:path "@<BPunitsDAM>~:diastolic/valueExpr~:value" ;
+      sa:code "bp:diaVal" ] ,
+    [ sa:path "@<BPunitsDAM>~:diastolic/valueExpr~:units" ;
+      sa:code "bp:diaUnits" ] ,
+    [ sa:path "@<BPunitsDAM>~:someConstProp" ;
+      sa:code "<http://abc.example/someConstant>" ] .

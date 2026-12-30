@@ -1,0 +1,18 @@
+PREFIX  : <http://dam.example/med#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX bp: <http://shex.io/extensions/Map/#BPDAM->
+
+start = @<BPunitsDAM>
+
+<BPunitsDAM> {
+  :name .;
+  :systolic {
+    :value xsd:float;
+    :units xsd:string
+  };
+  :diastolic {
+    :value xsd:float;
+    :units xsd:string
+  };
+  :someConstProp xsd:string?
+}

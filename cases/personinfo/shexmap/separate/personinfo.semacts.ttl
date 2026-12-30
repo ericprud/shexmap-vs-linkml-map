@@ -1,0 +1,26 @@
+# SemActs for personinfo.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<Person>~schema:name" ;
+      sa:code "v:name" ] ,
+    [ sa:path "@<Person>~schema:email" ;
+      sa:code "v:email" ] ,
+    [ sa:path "@<Person>~pi:age_in_years" ;
+      sa:code "v:age" ] ,
+    [ sa:path "@<Address>~pi:street" ;
+      sa:code "v:street" ] ,
+    [ sa:path "@<Address>~pi:city" ;
+      sa:code "v:city" ] ,
+    [ sa:path "@<Relationship>~pi:type" ;
+      sa:code "v:relType" ] ,
+    [ sa:path "@<Relationship>~pi:related_to" ;
+      sa:code "v:relative" ] ,
+    [ sa:path "@<FirstEvent>~rdf:first/valueExpr~pi:important_event_date" ;
+      sa:code "v:firstEvent" ] ,
+    [ sa:path "@<DrivingTest>~pi:important_event_date" ;
+      sa:code "v:drivingSince" ] ,
+    [ sa:path "@<Death>~pi:important_event_date" ;
+      sa:code "v:died" ] .

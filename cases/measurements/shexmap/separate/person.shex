@@ -1,0 +1,12 @@
+PREFIX pi: <https://w3id.org/linkml/examples/personinfo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX qv: <http://example.org/vars#>
+
+start = @<Person>
+
+<Person> {
+  pi:height {
+    pi:value xsd:float ;
+    pi:unit xsd:string
+  } ?
+}

@@ -1,0 +1,47 @@
+PREFIX pi: <https://w3id.org/linkml/examples/personinfo/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX v: <http://example.org/vars#>
+
+start = @<Container>
+
+<Container> { pi:persons @<Person>* }
+
+<Person> {
+  schema:name xsd:string ;
+  schema:email xsd:string ? ;
+  pi:age_in_years xsd:integer ? ;
+  pi:current_address @<Address> ? ;
+  pi:has_familial_relationships @<Relationship> * ;
+  # the source list is ordered, and "first known event" means first in the list
+  pi:has_important_life_events @<FirstEvent> AND @<Events> ?
+}
+
+<Address> {
+  pi:street xsd:string ? ;
+  pi:city xsd:string ?
+}
+
+<Relationship> {
+  pi:type ["SIBLING_OF" "PARENT_OF" "CHILD_OF"] ;
+  pi:related_to IRI
+}
+
+<FirstEvent> {
+  rdf:first { pi:important_event_date xsd:date }
+}
+
+<Events> [rdf:nil] OR {
+  rdf:first @<DrivingTest> OR @<Death> OR @<OtherEvent> ;
+  rdf:rest @<Events>
+}
+<DrivingTest> {
+  pi:event_name ["PASSED_DRIVING_TEST"] ;
+  pi:important_event_date xsd:date
+}
+<Death> {
+  pi:event_name ["DEATH"] ;
+  pi:important_event_date xsd:date
+}
+<OtherEvent> { pi:event_name . }

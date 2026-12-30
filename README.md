@@ -18,6 +18,14 @@ Needs `../../linkml/linkml-map`, and a built shex.js that has `%Map` extension c
 `cases.yaml` lists the runs. `bridge.py` turns RDF into the JSON linkml-map reads (JSON-LD
 framing) and its output back into RDF, from the LinkML schemas; linkml-map has no RDF loader.
 
+## SemActs in separate documents
+
+`cases/*/shexmap/separate/` has each ShExMap schema without its SemActs, and `<name>.semacts.ttl`
+with them, as an [`sa:Overlay`](https://github.com/shexjs/shex.js/tree/main/packages/semact-overlay).
+Labels in it resolve against the schema's location, prefixes in its paths and codes against the
+schema's. `run.py` checks that the two add up to the inline schema and give the same output, so
+a change to one form has to be made in the other. The page's "Separate SemActs" switch shows them.
+
 ## Changes to the copied files
 
 * `measurements/linkml/quantity_value.yaml`: `range: cm` is not a type; now `string`.

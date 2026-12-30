@@ -1,0 +1,10 @@
+# SemActs for person.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<Person>~pi:height/valueExpr~pi:value" ;
+      sa:code "qv:value" ] ,
+    [ sa:path "@<Person>~pi:height/valueExpr~pi:unit" ;
+      sa:code "qv:unit" ] .

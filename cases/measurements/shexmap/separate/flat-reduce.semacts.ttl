@@ -1,0 +1,16 @@
+# SemActs for flat-reduce.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:start true ;
+      sa:extension <http://shex.io/extensions/Reduce/> ;
+      sa:code 'state.perCm = {mm: 0.1, cm: 1, m: 100, "[in_i]": 2.54}' ] ,
+    [ sa:path "@<Person>~flat:height_in_cm" ;
+      sa:code """
+    Reduce:(qv:value, qv:unit) {
+      str($2) in state.perCm ? num($1) * state.perCm[str($2)]
+                             : reject("no factor for " + str($2))
+    }
+    """ ] .

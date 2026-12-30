@@ -1,0 +1,29 @@
+# SemActs for agent.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    # id(@node): an Agent keeps the IRI of the Person it came from
+    [ sa:path "@<Container>~pi:agents" ;
+      sa:code "id(@node)" ] ,
+    [ sa:path "@<Agent>~schema:name" ;
+      sa:code "v:name" ] ,
+    [ sa:path "@<Agent>~schema:email" ;
+      sa:code "v:email" ] ,
+    [ sa:path "@<Agent>~pi:age" ;
+      sa:code "regex(/(?<v:age>[0-9]+) years/)" ] ,
+    [ sa:path "@<Agent>~pi:driving_since" ;
+      sa:code "v:drivingSince" ] ,
+    [ sa:path "@<Agent>~pi:first_known_event" ;
+      sa:code "v:firstEvent" ] ,
+    [ sa:path "@<Agent>~pi:death_date" ;
+      sa:code "v:died" ] ,
+    [ sa:path "@<Address>~pi:street" ;
+      sa:code "v:street" ] ,
+    [ sa:path "@<Address>~pi:city" ;
+      sa:code "v:city" ] ,
+    [ sa:path "@<Relationship>~pi:type" ;
+      sa:code "v:relType" ] ,
+    [ sa:path "@<Relationship>~pi:related_to" ;
+      sa:code "v:relative" ] .

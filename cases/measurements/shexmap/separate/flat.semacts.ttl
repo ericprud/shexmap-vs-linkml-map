@@ -1,0 +1,8 @@
+# SemActs for flat.shex, read with that schema's location as base and its prefixes
+PREFIX sa: <http://shex.io/ns/semact#>
+
+<#map> a sa:Overlay ;
+  sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:action
+    [ sa:path "@<Person>~flat:height_in_cm" ;
+      sa:code "qv:value" ] .

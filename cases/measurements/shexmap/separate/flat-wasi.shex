@@ -1,0 +1,10 @@
+PREFIX flat: <https://w3id.org/linkml/examples/quantity_value/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX qv: <http://example.org/vars#>
+PREFIX WASI: <http://shex.io/extensions/WASI/>
+
+start = @<Person>
+
+<Person> {
+  flat:height_in_cm xsd:float ?
+}

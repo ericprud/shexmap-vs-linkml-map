@@ -28,14 +28,19 @@ for c in yaml.safe_load((HERE / "cases.yaml").read_text()):
         r, k, (i, o) = results[j["id"]], j["linkml"], j["shexmap"]
         def f(name, kind, text): return {"name": name, "kind": kind, "text": text.strip()}
         def read(sub, n): return (d / sub / n).read_text()
+        def semacts(n): return read("shexmap/separate", n.replace(".shex", ".semacts.ttl"))
+        data = [f("Input data", "ttl", r["source_rdf"]), f("Output", "ttl", r["shexmap_turtle"] or "# no triples")]
         jobs.append({"label": j["label"], "triples": r["triples"],
                      "checks": [{"name": x["name"], "ok": x["ok"]} for x in r["checks"]],
                      "panes": [
-                         [f("Input schema", "shex", read("shexmap", i)), f("Output schema", "shex", read("shexmap", o)),
-                          f("Input data", "ttl", r["source_rdf"]), f("Output", "ttl", r["shexmap_turtle"] or "# no triples")],
+                         [f("Input schema", "shex", read("shexmap", i)), f("Output schema", "shex", read("shexmap", o)), *data],
                          [f("Specification", "spec", read("linkml", k["spec"])), f("Source schema", "yaml", read("linkml", k["source"])),
                           f("Target schema", "yaml", read("linkml", k["target"])), f("Input data", "yaml", dump(r["source_json"])),
-                          f("Output", "yaml", dump(r["linkml_json"]))]]})
+                          f("Output", "yaml", dump(r["linkml_json"]))]],
+                     # the ShExMap pane again, with the SemActs in documents of their own
+                     "separate": [f("Input schema", "shex", read("shexmap/separate", i)), f("Input SemActs", "semacts", semacts(i)),
+                                  f("Output schema", "shex", read("shexmap/separate", o)), f("Output SemActs", "semacts", semacts(o)),
+                                  *data]})
     cases.append({"id": c["id"], "short": SHORT[c["id"]], "title": c["title"], "origin": c["origin"], "native": c["native"], "jobs": jobs})
 
 page = (HERE / "page.html").read_text()

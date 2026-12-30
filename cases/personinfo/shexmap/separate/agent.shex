@@ -1,0 +1,30 @@
+PREFIX pi: <https://w3id.org/linkml/examples/personinfo/>
+PREFIX schema: <http://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX v: <http://example.org/vars#>
+
+start = @<Container>
+
+<Container> { pi:agents @<Agent>* }
+
+<Agent> {
+  schema:name xsd:string ;
+  schema:email xsd:string ? ;
+  pi:age xsd:string ? ;
+  pi:driving_since xsd:date ? ;
+  pi:first_known_event xsd:date ? ;
+  pi:death_date xsd:date ? ;
+  pi:current_address @<Address> ? ;
+  pi:has_familial_relationships @<Relationship> *
+}
+
+<Address> {
+  pi:address_of ["foo"] ;                  # what the linkml-map example writes
+  pi:street xsd:string ;
+  pi:city xsd:string ?
+}
+
+<Relationship> {
+  pi:type ["SIBLING_OF" "PARENT_OF" "CHILD_OF"] ;
+  pi:related_to IRI
+}
