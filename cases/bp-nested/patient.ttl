@@ -1,0 +1,53 @@
+BASE <http://my.data.example/medical/>
+PREFIX med: <http://dam.example/med#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<PatientX>
+    med:name "Sue" ;
+    med:reports <Report1>, <Report2> .
+
+<Report1>
+    med:reportNo "one" ;
+    med:results <Res00>, <Res01> .
+
+<Res00>
+    med:systolic [
+      med:value "100"^^xsd:float ;
+      med:units "mmHg"
+    ] ;
+    med:diastolic [
+      med:value "60"^^xsd:float ;
+      med:units "mmHg"
+    ] .
+<Res01>
+    med:systolic [
+      med:value "101"^^xsd:float ;
+      med:units "mmHg"
+    ] ;
+    med:diastolic [
+      med:value "61"^^xsd:float ;
+      med:units "mmHg"
+    ] .
+
+<Report2>
+    med:reportNo "two" ;
+    med:results <Res10>, <Res11> .
+
+<Res10>
+    med:systolic [
+      med:value "110"^^xsd:float ;
+      med:units "mmHg"
+    ] ;
+    med:diastolic [
+      med:value "70"^^xsd:float ;
+      med:units "mmHg"
+    ] .
+<Res11>
+    med:systolic [
+      med:value "111"^^xsd:float ;
+      med:units "mmHg"
+    ] ;
+    med:diastolic [
+      med:value "71"^^xsd:float ;
+      med:units "mmHg"
+    ] .

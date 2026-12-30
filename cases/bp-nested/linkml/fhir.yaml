@@ -1,0 +1,39 @@
+id: http://example.org/bp-nested/fhir
+name: bp_nested_fhir
+imports: [linkml:types]
+prefixes:
+  linkml: https://w3id.org/linkml/
+  fhir: http://hl7.org/fhir-rdf/
+  sct: http://snomed.info/sct/
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+default_prefix: fhir
+default_range: string
+classes:
+  Collector:
+    tree_root: true
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      item: {range: DiagnosticReport, multivalued: true, inlined_as_list: true}
+  DiagnosticReport:
+    attributes:
+      type: {slot_uri: rdf:type, range: uriorcurie}
+      status:
+      subject: {range: Patient, inlined: true}
+      coding: {range: Coding, inlined: true}
+      component: {range: Component, multivalued: true, inlined_as_list: true}
+  Patient:
+    attributes:
+      patient_name: {slot_uri: fhir:Patient.name}
+  Coding:
+    attributes:
+      code: {range: uriorcurie}
+  Component:
+    attributes:
+      type: {slot_uri: rdf:type, range: uriorcurie}
+      coding: {range: Coding, inlined: true}
+      valueQuantity: {range: Quantity, inlined: true}
+  Quantity:
+    attributes:
+      type: {slot_uri: rdf:type, range: uriorcurie}
+      value: {range: float}
+      units:

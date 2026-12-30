@@ -1,0 +1,21 @@
+name: quantity_value
+id: https://w3id.org/linkml/examples/quantity_value
+default_prefix: https://w3id.org/linkml/examples/quantity_value/
+# added here: the shipped file has no import, prefix or range, so its types don't resolve
+imports: [linkml:types]
+prefixes: {linkml: https://w3id.org/linkml/}
+default_range: string
+classes:
+  Person:
+    name: Person
+    from_schema: https://w3id.org/linkml/examples/quantity_value
+    attributes:
+      id:
+        name: id
+        from_schema: https://w3id.org/linkml/examples/quantity_value
+        identifier: true
+        owner: Person
+      height_in_cm:
+        name: height_in_cm
+        range: float  # added
+    tree_root: true

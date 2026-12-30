@@ -1,0 +1,24 @@
+id: http://example.org/bp-nested/patient-to-fhir
+# Run with --unrestricted-eval (see item).
+class_derivations:
+  Collector:
+    populated_from: Patient
+    slot_derivations:
+      id:
+        value: tag:BPfhir123
+      # two levels in, one level out: linkml-map has no declarative way to walk
+      # reports and results together, so the output objects are built in an expr
+      item:
+        expr: |
+          target = [{'type': 'fhir:DiagnosticReport',
+            'status': 'final',
+            'subject': {'patient_name': src.name},
+            'coding': {'code': 'sct:Blood_Pressure'},
+            'component': [
+              {'type': 'fhir:Observation',
+               'coding': {'code': 'sct:Systolic_Blood_Pressure'},
+               'valueQuantity': {'type': 'fhir:Quantity', 'value': bp.systolic.value, 'units': bp.systolic.units}},
+              {'type': 'fhir:Observation',
+               'coding': {'code': 'sct:Diastolic_Blood_Pressure'},
+               'valueQuantity': {'type': 'fhir:Quantity', 'value': bp.diastolic.value, 'units': bp.diastolic.units}}]}
+           for report in src.reports for bp in report.results]

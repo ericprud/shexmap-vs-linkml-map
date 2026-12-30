@@ -1,0 +1,13 @@
+# the shipped example gives up on anything but cm; this one converts
+id: qv-convert
+class_derivations:
+  Person:
+    populated_from: Person
+    slot_derivations:
+      id:
+      height_in_cm:
+        populated_from: height
+        unit_conversion:
+          source_magnitude_slot: value
+          source_unit_slot: unit
+          target_unit: cm

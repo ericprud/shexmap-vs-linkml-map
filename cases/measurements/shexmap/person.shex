@@ -1,0 +1,13 @@
+PREFIX pi: <https://w3id.org/linkml/examples/personinfo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX qv: <http://example.org/vars#>
+PREFIX Map: <http://shex.io/extensions/Map/#>
+
+start = @<Person>
+
+<Person> {
+  pi:height {
+    pi:value xsd:float %Map:{ qv:value %} ;
+    pi:unit xsd:string %Map:{ qv:unit %}
+  } ?
+}

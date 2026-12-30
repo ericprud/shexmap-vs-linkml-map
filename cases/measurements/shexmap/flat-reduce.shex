@@ -1,0 +1,17 @@
+PREFIX flat: <https://w3id.org/linkml/examples/quantity_value/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX qv: <http://example.org/vars#>
+PREFIX Map: <http://shex.io/extensions/Map/#>
+PREFIX Reduce: <http://shex.io/extensions/Reduce/>
+
+%Reduce:{ state.perCm = {mm: 0.1, cm: 1, m: 100, "[in_i]": 2.54} %}
+
+start = @<Person>
+
+<Person> {
+  flat:height_in_cm xsd:float ? %Map:{
+    Reduce:(qv:value, qv:unit) {
+      str($2) in state.perCm ? num($1) * state.perCm[str($2)]
+                             : reject("no factor for " + str($2))
+    } %}
+}

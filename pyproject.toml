@@ -1,0 +1,12 @@
+[project]
+name = "shexmap-vs-linkml-map"
+version = "0.1.0"
+description = "The same four mappings in ShExMap and linkml-map, run and compared"
+requires-python = ">=3.11"
+dependencies = ["linkml-map", "linkml", "rdflib>=7", "pyld>=2", "pyyaml"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+linkml-map = { path = "../../linkml/linkml-map", editable = true }

@@ -1,0 +1,35 @@
+id: http://example.org/bp/fhir-to-dam
+# Run with --unrestricted-eval: safe mode has comprehensions, but not attributes of the
+# loop variable, and picking a component by its code needs them.
+class_derivations:
+  BPunits:
+    populated_from: Observation
+    slot_derivations:
+      id:
+        value: tag:b0
+      name:
+        expr: "{subject.familyName} + ', ' + {subject.givenName}"
+      systolic:
+        class_derivations:
+          - name: Reading
+            populated_from: Observation
+            slot_derivations:
+              value:
+                expr: |
+                  target = [c.valueQuantity.value for c in src.component if c.coding.code == 'sct:Systolic_Blood_Pressure'][0]
+              units:
+                expr: |
+                  target = [c.valueQuantity.units for c in src.component if c.coding.code == 'sct:Systolic_Blood_Pressure'][0]
+      diastolic:
+        class_derivations:
+          - name: Reading
+            populated_from: Observation
+            slot_derivations:
+              value:
+                expr: |
+                  target = [c.valueQuantity.value for c in src.component if c.coding.code == 'sct:Diastolic_Blood_Pressure'][0]
+              units:
+                expr: |
+                  target = [c.valueQuantity.units for c in src.component if c.coding.code == 'sct:Diastolic_Blood_Pressure'][0]
+      someConstProp:
+        value: 123-456

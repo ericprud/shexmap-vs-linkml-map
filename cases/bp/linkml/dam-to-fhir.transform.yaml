@@ -1,0 +1,45 @@
+id: http://example.org/bp/dam-to-fhir
+class_derivations:
+  Observation:
+    populated_from: BPunits
+    slot_derivations:
+      id:
+        value: tag:BPfhir123
+      type:
+        value: fhir:Observation
+      subject:
+        class_derivations:
+          - name: Patient
+            populated_from: BPunits
+            slot_derivations:
+              familyName:
+                expr: "first(split(name, ', '))"
+              givenName:
+                expr: "last(split(name, ', '))"
+      coding:
+        class_derivations:
+          - name: Coding
+            populated_from: BPunits
+            slot_derivations:
+              code:
+                value: sct:Blood_Pressure
+      component:
+        class_derivations:
+          - name: Component
+            populated_from: BPunits
+            slot_derivations:
+              type:
+                value: fhir:Observation
+              coding:
+                expr: "{'code': 'sct:Systolic_Blood_Pressure'}"
+              valueQuantity:
+                expr: "{'type': 'fhir:Quantity', 'value': systolic.value, 'units': systolic.units}"
+          - name: Component
+            populated_from: BPunits
+            slot_derivations:
+              type:
+                value: fhir:Observation
+              coding:
+                expr: "{'code': 'sct:Diastolic_Blood_Pressure'}"
+              valueQuantity:
+                expr: "{'type': 'fhir:Quantity', 'value': diastolic.value, 'units': diastolic.units}"

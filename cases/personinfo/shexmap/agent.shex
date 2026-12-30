@@ -1,0 +1,32 @@
+PREFIX pi: <https://w3id.org/linkml/examples/personinfo/>
+PREFIX schema: <http://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX v: <http://example.org/vars#>
+PREFIX Map: <http://shex.io/extensions/Map/#>
+
+start = @<Container>
+
+# id(@node): an Agent keeps the IRI of the Person it came from
+<Container> { pi:agents @<Agent>* %Map:{ id(@node) %} }
+
+<Agent> {
+  schema:name xsd:string %Map:{ v:name %} ;
+  schema:email xsd:string ? %Map:{ v:email %} ;
+  pi:age xsd:string ? %Map:{ regex(/(?<v:age>[0-9]+) years/) %} ;
+  pi:driving_since xsd:date ? %Map:{ v:drivingSince %} ;
+  pi:first_known_event xsd:date ? %Map:{ v:firstEvent %} ;
+  pi:death_date xsd:date ? %Map:{ v:died %} ;
+  pi:current_address @<Address> ? ;
+  pi:has_familial_relationships @<Relationship> *
+}
+
+<Address> {
+  pi:address_of ["foo"] ;                  # what the linkml-map example writes
+  pi:street xsd:string %Map:{ v:street %} ;
+  pi:city xsd:string ? %Map:{ v:city %}
+}
+
+<Relationship> {
+  pi:type ["SIBLING_OF" "PARENT_OF" "CHILD_OF"] %Map:{ v:relType %} ;
+  pi:related_to IRI %Map:{ v:relative %}
+}

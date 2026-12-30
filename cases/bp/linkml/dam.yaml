@@ -1,0 +1,21 @@
+id: http://example.org/bp/dam
+name: bp_dam
+imports: [linkml:types]
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dam: http://dam.example/med#
+default_prefix: dam
+default_range: string
+classes:
+  BPunits:
+    tree_root: true
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      name:
+      systolic: {range: Reading, inlined: true}
+      diastolic: {range: Reading, inlined: true}
+      someConstProp:
+  Reading:
+    attributes:
+      value: {range: float}
+      units:

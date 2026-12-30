@@ -1,0 +1,29 @@
+id: http://example.org/bp-nested/patient
+name: bp_patient
+imports: [linkml:types]
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dam: http://dam.example/med#
+default_prefix: dam
+default_range: string
+classes:
+  Patient:
+    tree_root: true
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      name:
+      reports: {range: Report, multivalued: true, inlined_as_list: true}
+  Report:
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      reportNo:
+      results: {range: BPunits, multivalued: true, inlined_as_list: true}
+  BPunits:
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      systolic: {range: Reading, inlined: true}
+      diastolic: {range: Reading, inlined: true}
+  Reading:
+    attributes:
+      value: {range: float}
+      units:

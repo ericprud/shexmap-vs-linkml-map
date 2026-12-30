@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Fill page.html with the case files and results.json -> dist/index.html"""
+import datetime
+import json
+import subprocess
+from importlib.metadata import version
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).parent
+SHORT = {"bp": "Blood pressure", "bp-nested": "Nested reports", "personinfo": "PersonInfo", "measurements": "Measurements"}
+
+
+def commit(repo):
+    return subprocess.check_output(["git", "-C", str(HERE / repo), "rev-parse", "--short", "HEAD"], text=True).strip()
+
+
+def dump(obj):
+    return yaml.safe_dump(obj, sort_keys=False, allow_unicode=True, width=100).strip()
+
+
+results = {r["job"]: r for r in json.loads((HERE / "results.json").read_text())}
+cases = []
+for c in yaml.safe_load((HERE / "cases.yaml").read_text()):
+    d, jobs = HERE / "cases" / c["id"], []
+    for j in c["jobs"]:
+        r, k, (i, o) = results[j["id"]], j["linkml"], j["shexmap"]
+        def f(name, kind, text): return {"name": name, "kind": kind, "text": text.strip()}
+        def read(sub, n): return (d / sub / n).read_text()
+        jobs.append({"label": j["label"], "triples": r["triples"],
+                     "checks": [{"name": x["name"], "ok": x["ok"]} for x in r["checks"]],
+                     "panes": [
+                         [f("Input schema", "shex", read("shexmap", i)), f("Output schema", "shex", read("shexmap", o)),
+                          f("Input data", "ttl", r["source_rdf"]), f("Output", "ttl", r["shexmap_turtle"] or "# no triples")],
+                         [f("Specification", "spec", read("linkml", k["spec"])), f("Source schema", "yaml", read("linkml", k["source"])),
+                          f("Target schema", "yaml", read("linkml", k["target"])), f("Input data", "yaml", dump(r["source_json"])),
+                          f("Output", "yaml", dump(r["linkml_json"]))]]})
+    cases.append({"id": c["id"], "short": SHORT[c["id"]], "title": c["title"], "origin": c["origin"], "native": c["native"], "jobs": jobs})
+
+page = (HERE / "page.html").read_text()
+for key, value in {"LINKML_VERSION": "version " + version("linkml-map").split(".post")[0],
+                   "LINKML_COMMIT": commit("../../linkml/linkml-map"), "SHEXJS_COMMIT": commit("../../shexjs/shexmap-extcalls-wt"),
+                   "DATE": datetime.date.today().strftime("%-d %B %Y"),
+                   "DATA": json.dumps({"cases": cases}, ensure_ascii=False).replace("</", "<\\/")}.items():
+    page = page.replace(f"@{key}@", value)
+(HERE / "dist").mkdir(exist_ok=True)
+(HERE / "dist/index.html").write_text(page)
+print("dist/index.html", len(page) // 1024, "KB")

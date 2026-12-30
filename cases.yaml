@@ -1,0 +1,117 @@
+# Each job runs one mapping on both platforms.  `native` is the platform the example ships
+# with, `expected` the output shipped with it; the other side is the port.
+- id: bp
+  title: Blood pressure, FHIR to DAM units
+  origin: "shex.js extension-map/examples, manifest entry “BP”"
+  native: shexmap
+  jobs:
+    - id: bp-fhir-dam
+      label: FHIR → DAM
+      data: fhir.ttl
+      node: tag:BPfhir123
+      root: tag:b0
+      statics: {"http://abc.example/someConstant": {"value": "123-456"}}
+      expected: expected-dam.ttl
+      expected_lacks: [["tag:b0", "http://dam.example/med#someConstProp", "123-456"]]
+      shexmap: [fhir.shex, dam.shex]
+      linkml: {source: fhir.yaml, target: dam.yaml, spec: fhir-to-dam.transform.yaml, class: Observation, target_class: BPunits, unrestricted: true}
+    - id: bp-dam-fhir
+      label: DAM → FHIR
+      data: dam.ttl
+      node: tag:b0
+      root: tag:BPfhir123
+      expected: expected-fhir.ttl
+      shexmap: [dam.shex, fhir.shex]
+      linkml: {source: dam.yaml, target: fhir.yaml, spec: dam-to-fhir.transform.yaml, class: BPunits, target_class: Observation}
+- id: bp-nested
+  title: A patient's reports, two levels flattened to one
+  origin: "shex.js extension-map/examples, manifest entry “BPPatient 2 levels”"
+  native: shexmap
+  jobs:
+    - id: bp-nested
+      label: Patient → FHIR reports
+      data: patient.ttl
+      node: http://my.data.example/medical/PatientX
+      root: tag:BPfhir123
+      expected: expected-fhir.ttl
+      shexmap: [patient.shex, fhir.shex]
+      linkml: {source: patient.yaml, target: fhir.yaml, spec: patient-to-fhir.transform.yaml, class: Patient, target_class: Collector, unrestricted: true}
+- id: personinfo
+  title: PersonInfo to Agent
+  origin: linkml-map tests/input/examples/personinfo_basic
+  native: linkml
+  jobs:
+    - id: personinfo
+      label: Container of 3 people
+      data: container.yaml
+      node: tag:container
+      root: tag:container
+      expected: expected.yaml
+      shexmap: [personinfo.shex, agent.shex]
+      linkml: {source: personinfo.yaml, target: agent.yaml, spec: personinfo-to-agent.transform.yaml, class: Container, target_class: Container, unrestricted: true}
+      source_context:
+        has_important_life_events: {"@id": has_important_life_events, "@container": "@list"}   # order matters: "first known event"
+        related_to: {"@id": related_to, "@type": "@id"}      # a Person, narrowed only in slot_usage
+        type: {"@id": type}                                  # enums as their text
+        event_name: {"@id": event_name}
+        gender: {"@id": "schema:gender"}
+      target_context:
+        related_to: {"@id": related_to, "@type": "@id"}
+        address_of: {"@id": address_of}                      # the example writes the string 'foo'
+- id: measurements
+  title: Quantity value to centimetres
+  origin: linkml-map tests/input/examples/measurements
+  native: linkml
+  jobs:
+    - id: cm-only-1
+      label: 172 cm, as shipped
+      data: person-1.yaml
+      node: P:1
+      root: P:1
+      expected: expected-1.yaml
+      shexmap: [person-cm-only.shex, flat.shex]
+      linkml: &shipped {source: quantity_value.yaml, target: quantity_value_flat.yaml, spec: qv-to-scalar.transform.yaml, class: Person, target_class: Person}
+    - id: cm-only-2
+      label: 1.72 m, as shipped (no value)
+      data: person-2.yaml
+      node: P:2
+      root: P:2
+      expected: expected-2.yaml
+      shexmap: [person-cm-only.shex, flat.shex]
+      linkml: *shipped
+    - id: convert-reduce-1
+      label: 172 cm, converting (Reduce)
+      data: person-1.yaml
+      node: P:1
+      root: P:1
+      expected: converted-1.yaml
+      authored: true    # ours, not shipped
+      shexmap: [person.shex, flat-reduce.shex]
+      linkml: &convert {source: quantity_value.yaml, target: quantity_value_flat.yaml, spec: convert.transform.yaml, class: Person, target_class: Person}
+    - id: convert-reduce-2
+      label: 1.72 m, converting (Reduce)
+      data: person-2.yaml
+      node: P:2
+      root: P:2
+      expected: converted-2.yaml
+      authored: true    # ours, not shipped
+      shexmap: [person.shex, flat-reduce.shex]
+      linkml: *convert
+    - id: convert-wasi-1
+      label: 172 cm, converting (WASI)
+      data: person-1.yaml
+      node: P:1
+      root: P:1
+      expected: converted-1.yaml
+      authored: true    # ours, not shipped
+      shexmap: [person.shex, flat-wasi.shex]
+      linkml: *convert
+    - id: convert-wasi-2
+      label: 1.72 m, converting (WASI)
+      data: person-2.yaml
+      node: P:2
+      root: P:2
+      expected: converted-2.yaml
+      authored: true    # ours, not shipped
+      shexmap: [person.shex, flat-wasi.shex]
+      linkml: *convert
