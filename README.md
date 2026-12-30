@@ -52,3 +52,8 @@ The results and page were made with these commits:
 Check out shex.js at `shexjs/shexmap-extcalls-wt`, or point `SHEXJS` at it, then `npm ci` and
 `make ALL` there. `uv.lock` pins the Python packages. `dist/index.html` is the built page; it needs
 nothing but a browser (its fonts come from Google Fonts, with fallbacks).
+
+## License
+
+MIT (`LICENSE`), except the example files copied from shex.js (MIT) and linkml-map (Apache 2.0),
+some of them modified. `NOTICE` lists them, and `LICENSES/` has their licenses.

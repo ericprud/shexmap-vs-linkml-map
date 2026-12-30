@@ -1,0 +1,40 @@
+ShExMap and linkml-map, side by side
+Copyright (c) 2026 Eric Prud'hommeaux, MIT license (LICENSE), except for the files below.
+dist/index.html and results.json include the contents of these files.
+
+From shex.js, https://github.com/shexjs/shex.js, packages/extension-map/examples
+Copyright (c) 2015 shexSpec, MIT license (LICENSES/shex.js-MIT.txt)
+
+  unmodified
+    cases/bp/fhir.ttl                      BPfhir-instance.ttl
+    cases/bp/dam.ttl                       BPdam-instance.ttl
+    cases/bp/expected-dam.ttl              BP-simple-out.ttl
+    cases/bp/expected-fhir.ttl             BP-back-simple-out.ttl
+    cases/bp/shexmap/fhir.shex             BPfhir-schema.shex
+    cases/bp/shexmap/dam.shex              BPdam-schema.shex
+    cases/bp-nested/expected-fhir.ttl      BPPatient-2-levels-out.ttl
+  extracted from manifest.yaml, "BPPatient 2 levels"
+    cases/bp-nested/patient.ttl
+    cases/bp-nested/shexmap/patient.shex
+    cases/bp-nested/shexmap/fhir.shex
+  modified: the schemas above, split into a schema and its semantic actions
+    cases/bp/shexmap/separate/*
+    cases/bp-nested/shexmap/separate/*
+
+From linkml-map, https://github.com/linkml/linkml-map, tests/input/examples
+Apache License, Version 2.0 (LICENSES/Apache-2.0.txt)
+
+  unmodified
+    cases/personinfo/container.yaml        personinfo_basic/data/Container-001.yaml
+    cases/personinfo/expected.yaml         personinfo_basic/output/Container-001.transformed.yaml
+    cases/personinfo/linkml/personinfo.yaml                      personinfo_basic/source/
+    cases/personinfo/linkml/agent.yaml                           personinfo_basic/target/
+    cases/personinfo/linkml/personinfo-to-agent.transform.yaml   personinfo_basic/transform/
+    cases/measurements/person-1.yaml       measurements/data/PersonQuantityValue-001.yaml
+    cases/measurements/person-2.yaml       measurements/data/PersonQuantityValue-002.yaml
+    cases/measurements/expected-1.yaml     measurements/output/PersonQuantityValue-001.transformed.yaml
+    cases/measurements/expected-2.yaml     measurements/output/PersonQuantityValue-002.transformed.yaml
+    cases/measurements/linkml/qv-to-scalar.transform.yaml        measurements/transform/
+  modified, as each file says
+    cases/measurements/linkml/quantity_value.yaml                measurements/source/
+    cases/measurements/linkml/quantity_value_flat.yaml           measurements/target/
