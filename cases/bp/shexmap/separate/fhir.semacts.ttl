@@ -1,8 +1,10 @@
-# SemActs for fhir.shex, read with that schema's location as base and its prefixes
+# SemActs for fhir.shex: labels resolve against its location, prefixes are its own and those declared here
 PREFIX sa: <http://shex.io/ns/semact#>
 
 <#map> a sa:Overlay ;
   sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:declare
+    [ sa:prefix "bp" ; sa:namespace "http://shex.io/extensions/Map/#BPDAM-" ] ;
   sa:action
     [ sa:path "@<Patient>~fhir:givenName" ;
       sa:code "bp:given" ] ,

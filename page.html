@@ -111,7 +111,10 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
   <div class="row" id="jobs" role="group" aria-label="Run"></div>
   <div class="notes"><p id="nx"></p><p id="nl"></p></div>
   <div class="pair" id="sides"></div>
-  <p id="sepnote" style="margin-top:18px" hidden><b>SemActs in separate documents.</b> Each schema loses its <code>%Map</code> codes, so it can be shared and updated without them. An RDF document for each schema (an <code>sa:Overlay</code>, from shex.js's <a href="https://github.com/shexjs/shex.js/tree/main/packages/semact-overlay">semact-overlay</a>) names each constraint with a ShapePath and gives its code. The schema still declares the prefixes the codes use, because that is where names in codes are looked up. If a shape or property is renamed, its paths must follow; a path that finds nothing is an error.</p>
+  <div id="sepnote" style="margin-top:18px" hidden>
+    <p><b>SemActs in separate documents.</b> Each schema loses everything to do with the mapping, so it can be shared and updated without it. An RDF document for each schema (an <code>sa:Overlay</code>, from shex.js's <a href="https://github.com/shexjs/shex.js/tree/shexmap-vs-linkml-map/packages/semact-overlay">semact-overlay</a>) names each constraint with a ShapePath and gives its code. Prefixes that only the codes use are declared there, with <code>sa:prefix</code> and <code>sa:namespace</code>. If a shape or property is renamed, its paths must follow; a path that finds nothing is an error.</p>
+    <p id="sharednote">The three output schemas in this example, as shipped, with Reduce and with WASI, are now the same file. Only the SemActs document changes.</p>
+  </div>
   <div class="data">
     <div class="side"><div class="top"><h3>Input data</h3></div><pre tabindex="0" id="in"></pre></div>
     <div id="format" role="group" aria-label="Show data as"><button id="as-turtle">Turtle</button><button id="as-yaml">YAML</button></div>
@@ -178,7 +181,7 @@ ul{padding-inline-start:1.2em}li{max-width:76ch;margin-block:6px}
   <pre class="box" tabindex="0">cd ~/checkouts/ericprud/shexmap-vs-linkml-map
 uv run run.py          # both platforms, all comparisons; exit 1 if any fail
 uv run build_page.py   # rebuild this page from the results</pre>
-  <p style="margin-top:14px;color:var(--soft)">Built @DATE@ from linkml-map @LINKML_COMMIT@ and shex.js @SHEXJS_COMMIT@ (branch <code>shexmap-extension-calls</code>).</p>
+  <p style="margin-top:14px;color:var(--soft)">Built @DATE@ from linkml-map @LINKML_COMMIT@ and shex.js @SHEXJS_COMMIT@ (branch <code>shexmap-vs-linkml-map</code>).</p>
   <p style="color:var(--soft)">© 2026 Eric Prud'hommeaux, <a href="https://github.com/ericprud/shexmap-vs-linkml-map/blob/main/LICENSE">MIT license</a>. The Blood pressure and Nested reports examples are from <a href="https://github.com/shexjs/shex.js">shex.js</a> (© 2015 shexSpec, MIT). PersonInfo and Measurements are from <a href="https://github.com/linkml/linkml-map">linkml-map</a> (Apache 2.0). Some are modified: <a href="https://github.com/ericprud/shexmap-vs-linkml-map/blob/main/NOTICE">which files, and how</a>.</p>
 </section>
 </main>
@@ -272,6 +275,7 @@ function sides () {
       `<button id="f-${s}-${i}" aria-pressed="${i === at}">${esc(x.name)}</button>`).join("")}</div><pre tabindex="0">${body}</pre></div>`;
   }).join("");
   $("sepnote").hidden = !separate;
+  $("sharednote").hidden = D.cases[ci].id !== "measurements";
 }
 $("examples").addEventListener("click", e => {
   const id = (e.target.closest("button") || {}).id, m = id && id.split("-");

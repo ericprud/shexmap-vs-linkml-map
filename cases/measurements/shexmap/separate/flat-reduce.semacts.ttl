@@ -1,8 +1,11 @@
-# SemActs for flat-reduce.shex, read with that schema's location as base and its prefixes
+# SemActs for flat-reduce.shex: labels resolve against its location, prefixes are its own and those declared here
 PREFIX sa: <http://shex.io/ns/semact#>
 
 <#map> a sa:Overlay ;
   sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:declare
+    [ sa:prefix "qv" ; sa:namespace "http://example.org/vars#" ] ,
+    [ sa:prefix "Reduce" ; sa:namespace "http://shex.io/extensions/Reduce/" ] ;
   sa:action
     [ sa:start true ;
       sa:extension <http://shex.io/extensions/Reduce/> ;

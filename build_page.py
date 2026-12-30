@@ -48,7 +48,7 @@ for c in yaml.safe_load((HERE / "cases.yaml").read_text()):
 
 page = (HERE / "page.html").read_text()
 for key, value in {"LINKML_VERSION": "version " + version("linkml-map").split(".post")[0],
-                   "LINKML_COMMIT": commit("../../linkml/linkml-map"), "SHEXJS_COMMIT": commit("../../shexjs/shexmap-extcalls-wt"),
+                   "LINKML_COMMIT": commit("../../linkml/linkml-map"), "SHEXJS_COMMIT": commit("../../shexjs/shexmap-vs-linkml-map-wt"),
                    "DATE": datetime.date.today().strftime("%-d %B %Y"),
                    "DATA": json.dumps({"cases": cases}, ensure_ascii=False).replace("</", "<\\/")}.items():
     page = page.replace(f"@{key}@", value)

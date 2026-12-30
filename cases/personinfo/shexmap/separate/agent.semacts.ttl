@@ -1,8 +1,10 @@
-# SemActs for agent.shex, read with that schema's location as base and its prefixes
+# SemActs for agent.shex: labels resolve against its location, prefixes are its own and those declared here
 PREFIX sa: <http://shex.io/ns/semact#>
 
 <#map> a sa:Overlay ;
   sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:declare
+    [ sa:prefix "v" ; sa:namespace "http://example.org/vars#" ] ;
   sa:action
     # id(@node): an Agent keeps the IRI of the Person it came from
     [ sa:path "@<Container>~pi:agents" ;

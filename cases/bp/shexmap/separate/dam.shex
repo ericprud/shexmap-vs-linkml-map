@@ -1,6 +1,5 @@
 PREFIX  : <http://dam.example/med#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX bp: <http://shex.io/extensions/Map/#BPDAM->
 
 start = @<BPunitsDAM>
 

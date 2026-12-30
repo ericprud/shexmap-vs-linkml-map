@@ -3,7 +3,7 @@
  * job: {input, data (Turtle text), node, output, root, statics?, separate?}
  * separate: read each schema from separate/ beside it, and its SemActs from separate/<name>.semacts.ttl
  * result: {turtle, bindings, analysis} or {error} */
-const SHEXJS = process.env.SHEXJS || require("path").join(__dirname, "../../shexjs/shexmap-extcalls-wt");
+const SHEXJS = process.env.SHEXJS || require("path").join(__dirname, "../../shexjs/shexmap-vs-linkml-map-wt");
 const req = require("module").createRequire(SHEXJS + "/packages/extension-map/package.json");
 const reduceReq = require("module").createRequire(SHEXJS + "/package.json");
 const N3 = req("n3");
@@ -14,7 +14,7 @@ const {ctor: RdfJsDb} = req("@shexjs/neighborhood-rdfjs");
 const Mapper = req("@shexjs/extension-map")({rdfjs: N3, Validator: ShExValidator});
 const Reduce = reduceReq("@shexjs/extension-reduce"), evaluate = reduceReq("@shexjs/extension-reduce-js");
 const Wasi = reduceReq("@shexjs/extension-wasi");
-const {applyOverlay} = reduceReq("@shexjs/semact-overlay");
+const {applyOverlay, overlayPrefixes} = reduceReq("@shexjs/semact-overlay");
 const Path = require("path"), {readFileSync} = require("fs"), {pathToFileURL} = require("url");
 
 const loadInline = async f => (await ShExNode.load({shexc: [f]}, null, {index: true})).schema;
@@ -27,6 +27,9 @@ async function loadSeparate (inline) {
     throw Error(file + " still has SemActs in it");
   const actions = new N3.Store(new N3.Parser({baseIRI: base, format: "text/turtle"})
                                .parse(readFileSync(file.replace(/\.shex$/, ".semacts.ttl"), "utf8")));
+  for (const p in overlayPrefixes(actions))
+    if (p in schema._prefixes)
+      throw Error(`${file} still declares ${p}:, which only its SemActs use`);
   return applyOverlay(schema, actions, {base, prefixes: schema._prefixes});
 }
 

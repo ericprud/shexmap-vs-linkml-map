@@ -1,8 +1,11 @@
-# SemActs for flat-wasi.shex, read with that schema's location as base and its prefixes
+# SemActs for flat-wasi.shex: labels resolve against its location, prefixes are its own and those declared here
 PREFIX sa: <http://shex.io/ns/semact#>
 
 <#map> a sa:Overlay ;
   sa:extension <http://shex.io/extensions/Map/#> ;
+  sa:declare
+    [ sa:prefix "qv" ; sa:namespace "http://example.org/vars#" ] ,
+    [ sa:prefix "WASI" ; sa:namespace "http://shex.io/extensions/WASI/" ] ;
   sa:action
     # a start action with no $main is a library: read a decimal argument, print one
     [ sa:start true ;

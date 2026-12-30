@@ -568,34 +568,6 @@
    "name": "Sue",
    "reports": [
     {
-     "id": "http://my.data.example/medical/Report2",
-     "reportNo": "two",
-     "results": [
-      {
-       "id": "http://my.data.example/medical/Res10",
-       "diastolic": {
-        "units": "mmHg",
-        "value": 70.0
-       },
-       "systolic": {
-        "units": "mmHg",
-        "value": 110.0
-       }
-      },
-      {
-       "id": "http://my.data.example/medical/Res11",
-       "diastolic": {
-        "units": "mmHg",
-        "value": 71.0
-       },
-       "systolic": {
-        "units": "mmHg",
-        "value": 111.0
-       }
-      }
-     ]
-    },
-    {
      "id": "http://my.data.example/medical/Report1",
      "reportNo": "one",
      "results": [
@@ -622,80 +594,40 @@
        }
       }
      ]
+    },
+    {
+     "id": "http://my.data.example/medical/Report2",
+     "reportNo": "two",
+     "results": [
+      {
+       "id": "http://my.data.example/medical/Res11",
+       "diastolic": {
+        "units": "mmHg",
+        "value": 71.0
+       },
+       "systolic": {
+        "units": "mmHg",
+        "value": 111.0
+       }
+      },
+      {
+       "id": "http://my.data.example/medical/Res10",
+       "diastolic": {
+        "units": "mmHg",
+        "value": 70.0
+       },
+       "systolic": {
+        "units": "mmHg",
+        "value": 110.0
+       }
+      }
+     ]
     }
    ]
   },
   "linkml_json": {
    "id": "tag:BPfhir123",
    "item": [
-    {
-     "type": "fhir:DiagnosticReport",
-     "status": "final",
-     "subject": {
-      "patient_name": "Sue"
-     },
-     "coding": {
-      "code": "sct:Blood_Pressure"
-     },
-     "component": [
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Systolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 110.0,
-        "units": "mmHg"
-       }
-      },
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Diastolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 70.0,
-        "units": "mmHg"
-       }
-      }
-     ]
-    },
-    {
-     "type": "fhir:DiagnosticReport",
-     "status": "final",
-     "subject": {
-      "patient_name": "Sue"
-     },
-     "coding": {
-      "code": "sct:Blood_Pressure"
-     },
-     "component": [
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Systolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 111.0,
-        "units": "mmHg"
-       }
-      },
-      {
-       "type": "fhir:Observation",
-       "coding": {
-        "code": "sct:Diastolic_Blood_Pressure"
-       },
-       "valueQuantity": {
-        "type": "fhir:Quantity",
-        "value": 71.0,
-        "units": "mmHg"
-       }
-      }
-     ]
-    },
     {
      "type": "fhir:DiagnosticReport",
      "status": "final",
@@ -759,6 +691,74 @@
        "valueQuantity": {
         "type": "fhir:Quantity",
         "value": 60.0,
+        "units": "mmHg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "fhir:DiagnosticReport",
+     "status": "final",
+     "subject": {
+      "patient_name": "Sue"
+     },
+     "coding": {
+      "code": "sct:Blood_Pressure"
+     },
+     "component": [
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Systolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 111.0,
+        "units": "mmHg"
+       }
+      },
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Diastolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 71.0,
+        "units": "mmHg"
+       }
+      }
+     ]
+    },
+    {
+     "type": "fhir:DiagnosticReport",
+     "status": "final",
+     "subject": {
+      "patient_name": "Sue"
+     },
+     "coding": {
+      "code": "sct:Blood_Pressure"
+     },
+     "component": [
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Systolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 110.0,
+        "units": "mmHg"
+       }
+      },
+      {
+       "type": "fhir:Observation",
+       "coding": {
+        "code": "sct:Diastolic_Blood_Pressure"
+       },
+       "valueQuantity": {
+        "type": "fhir:Quantity",
+        "value": 70.0,
         "units": "mmHg"
        }
       }
@@ -1090,7 +1090,7 @@
     "detail": ""
    }
   ],
-  "source_rdf": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:organizations <http://example.org/ror/1> ;\n    pi:persons P:001,\n        P:002,\n        P:003 .\n\n<http://example.org/ror/1> schema:name \"Acme\" .\n\n<C:001> schema:name \"c1\",\n        \"c1 (renamed)\" .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:gender \"nonbinary man\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age_in_years 33 ;\n    pi:aliases \"a\",\n        \"b\" ;\n    pi:current_address [ pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ] ;\n    pi:has_important_life_events ( [ pi:event_name \"BIRTH\" ;\n                pi:important_event_date \"1990-01-01\"^^xsd:date ] [ pi:event_name \"PASSED_DRIVING_TEST\" ;\n                pi:important_event_date \"2014-03-31\"^^xsd:date ] [ pi:event_name \"FIRST_CAR_ACCIDENT\" ;\n                pi:important_event_date \"2015-01-25\"^^xsd:date ] ) ;\n    pi:has_medical_history [ pi:diagnosis <C:002> ],\n        [ pi:diagnosis <C:001> ] ;\n    pi:secondary_email \"frederick.b.loggs@home.com\" .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ],\n        [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ] ;\n    pi:has_medical_history [ pi:diagnosis <C:001> ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ] .",
+  "source_rdf": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:organizations <http://example.org/ror/1> ;\n    pi:persons P:001,\n        P:002,\n        P:003 .\n\n<http://example.org/ror/1> schema:name \"Acme\" .\n\n<C:001> schema:name \"c1\",\n        \"c1 (renamed)\" .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:gender \"nonbinary man\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age_in_years 33 ;\n    pi:aliases \"a\",\n        \"b\" ;\n    pi:current_address [ pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ] ;\n    pi:has_important_life_events ( [ pi:event_name \"BIRTH\" ;\n                pi:important_event_date \"1990-01-01\"^^xsd:date ] [ pi:event_name \"PASSED_DRIVING_TEST\" ;\n                pi:important_event_date \"2014-03-31\"^^xsd:date ] [ pi:event_name \"FIRST_CAR_ACCIDENT\" ;\n                pi:important_event_date \"2015-01-25\"^^xsd:date ] ) ;\n    pi:has_medical_history [ pi:diagnosis <C:001> ],\n        [ pi:diagnosis <C:002> ] ;\n    pi:secondary_email \"frederick.b.loggs@home.com\" .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ] ;\n    pi:has_medical_history [ pi:diagnosis <C:001> ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ] .",
   "source_json": {
    "persons": [
     {
@@ -1264,7 +1264,7 @@
     }
    ]
   },
-  "shexmap_turtle": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:agents P:001,\n        P:002,\n        P:003 .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age \"33 years\" ;\n    pi:current_address [ pi:address_of \"foo\" ;\n            pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:driving_since \"2014-03-31\"^^xsd:date ;\n    pi:first_known_event \"1990-01-01\"^^xsd:date ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ],\n        [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ] .",
+  "shexmap_turtle": "@prefix P: <http://example.org/P/> .\n@prefix pi: <https://w3id.org/linkml/examples/personinfo/> .\n@prefix schema: <http://schema.org/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<tag:container> pi:agents P:001,\n        P:002,\n        P:003 .\n\nP:001 schema:email \"fred.bloggs@example.com\" ;\n    schema:name \"fred bloggs\" ;\n    pi:age \"33 years\" ;\n    pi:current_address [ pi:address_of \"foo\" ;\n            pi:city \"oaktown\" ;\n            pi:street \"1 oak street\" ] ;\n    pi:driving_since \"2014-03-31\"^^xsd:date ;\n    pi:first_known_event \"1990-01-01\"^^xsd:date ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:002 schema:name \"Alison Wu\" ;\n    pi:has_familial_relationships [ pi:related_to P:003 ;\n            pi:type \"CHILD_OF\" ],\n        [ pi:related_to P:001 ;\n            pi:type \"SIBLING_OF\" ] .\n\nP:003 schema:name \"Mr. Blobby\" ;\n    pi:has_familial_relationships [ pi:related_to P:001 ;\n            pi:type \"PARENT_OF\" ],\n        [ pi:related_to P:002 ;\n            pi:type \"PARENT_OF\" ] .",
   "bindings": [
    {},
    [
@@ -1324,16 +1324,16 @@
       {
        "@node": "_:n3-29",
        "http://example.org/vars#relType": {
-        "value": "SIBLING_OF"
+        "value": "CHILD_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/001"
+       "http://example.org/vars#relative": "http://example.org/P/003"
       },
       {
        "@node": "_:n3-30",
        "http://example.org/vars#relType": {
-        "value": "CHILD_OF"
+        "value": "SIBLING_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/003"
+       "http://example.org/vars#relative": "http://example.org/P/001"
       }
      ]
     ],
@@ -1350,14 +1350,14 @@
        "http://example.org/vars#relType": {
         "value": "PARENT_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/002"
+       "http://example.org/vars#relative": "http://example.org/P/001"
       },
       {
        "@node": "_:n3-33",
        "http://example.org/vars#relType": {
         "value": "PARENT_OF"
        },
-       "http://example.org/vars#relative": "http://example.org/P/001"
+       "http://example.org/vars#relative": "http://example.org/P/002"
       }
      ]
     ]

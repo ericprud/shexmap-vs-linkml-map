@@ -8,7 +8,7 @@ Two flagship examples from each platform, ported to the other, run on both and c
     uv run build_page.py   # page.html + cases + results.json -> dist/index.html
 
 Needs `../../linkml/linkml-map`, and a built shex.js that has `%Map` extension calls:
-`../../shexjs/shexmap-extcalls-wt` (branch `shexmap-extension-calls`), or set `SHEXJS`.
+`../../shexjs/shexmap-vs-linkml-map-wt` (branch `shexmap-vs-linkml-map`), or set `SHEXJS`.
 
 | case | ships with | ported to |
 | --- | --- | --- |
@@ -28,8 +28,8 @@ page shows either form, and the `@context` and frame, which `results.json` recor
 
 `cases/*/shexmap/separate/` has each ShExMap schema without its SemActs, and `<name>.semacts.ttl`
 with them, as an [`sa:Overlay`](https://github.com/shexjs/shex.js/tree/main/packages/semact-overlay).
-Labels in it resolve against the schema's location, prefixes in its paths and codes against the
-schema's. `run.py` checks that the two add up to the inline schema and give the same output, so
+Labels in it resolve against the schema's location. Prefixes that only the codes use are declared
+in it (`sa:declare`), not in the schema; the others are the schema's. `run.py` checks that the two add up to the inline schema and give the same output, so
 a change to one form has to be made in the other. The page's "Separate SemActs" switch shows them.
 
 ## Changes to the copied files
@@ -47,9 +47,12 @@ The results and page were made with these commits:
 | repo, at `~/checkouts/<org>/<repo>` | commit |
 | --- | --- |
 | https://github.com/linkml/linkml-map (`main`, after 0.6.2) | `65d3295643414ad7a00e5c56bb4a02e1ee843797` |
-| https://github.com/shexjs/shex.js (branch `shexmap-extension-calls`, tag `shexmap-vs-linkml-map-2026-12`) | `8b2e2900aedf638e1ca22dd86897c3cc1b59efaa` |
+| https://github.com/shexjs/shex.js (branch `shexmap-vs-linkml-map`) | `791b005d023ce449dcc9b8c9255ad4db5e2f61a8` |
 
-Check out shex.js at `shexjs/shexmap-extcalls-wt`, or point `SHEXJS` at it, then `npm ci` and
+That shex.js branch merges two that are not in its `main`: `shexmap-extension-calls` (`%Map` codes
+that call another extension) and `semact-overlay-prefixes-nested` (`sa:declare`).
+
+Check out shex.js at `shexjs/shexmap-vs-linkml-map-wt`, or point `SHEXJS` at it, then `npm ci` and
 `make ALL` there. `uv.lock` pins the Python packages. `dist/index.html` is the built page; it needs
 nothing but a browser (its fonts come from Google Fonts, with fallbacks).
 
